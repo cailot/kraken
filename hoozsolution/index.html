@@ -52,7 +52,7 @@
   }
 }catch(_e){}</script>
 </head>
-<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<body class="min-h-screen flex flex-col bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
 
 <nav class="fixed top-0 w-full z-50 bg-gradient-to-r from-primary-fixed/70 via-surface/95 to-secondary-fixed/50 backdrop-blur-md border-b border-secondary-container/40 shadow-sm">
   <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
@@ -81,8 +81,9 @@
   </div>
 </nav>
 
+<main class="flex-1 flex flex-col">
 <!-- HOME -->
-<div id="page-home" class="page-view pt-20">
+<div id="page-home" class="page-view flex-1 pt-20">
   <section class="relative min-h-[870px] flex items-center overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap">
     <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center relative z-10">
       <div class="space-y-6">
@@ -179,7 +180,7 @@
 </div>
 
 <!-- SERVICES -->
-<div id="page-services" class="page-view hidden pt-24">
+<div id="page-services" class="page-view hidden flex-1 pt-24">
   <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto text-center">
     <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-secondary-container/20 text-secondary font-label-md text-caption uppercase tracking-wider">Pricing Plans</div>
     <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Scale Your Australian Business Nationwide</h1>
@@ -249,7 +250,7 @@
 </div>
 
 <!-- PORTFOLIO -->
-<div id="page-portfolio" class="page-view hidden pt-24">
+<div id="page-portfolio" class="page-view hidden flex-1 pt-24">
   <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto text-center">
     <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md">Australia's Nationwide Digital Partner</div>
     <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-primary">Empowering Businesses Across Australia</h1>
@@ -281,7 +282,7 @@
 </div>
 
 <!-- CONTACT -->
-<div id="page-contact" class="page-view hidden pt-32 pb-section-gap">
+<div id="page-contact" class="page-view hidden flex-1 pt-32 pb-section-gap">
   <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="mb-16">
       <span class="font-label-md text-secondary tracking-widest uppercase mb-4 block">Ready to Begin?</span>
@@ -333,8 +334,9 @@
     </div>
   </div>
 </div>
+</main>
 
-<footer class="bg-primary text-on-primary">
+<footer class="mt-auto bg-primary text-on-primary">
   <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
     <div class="space-y-6">
       <div class="font-display-lg text-headline-sm font-bold text-secondary-fixed">Hooz Solution</div>

@@ -1,516 +1,630 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
-<head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Hooz Solution</title>
-<link href="images/favicon.png" rel="icon" type="image/png">
-<link href="images/favicon.png" rel="apple-touch-icon">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">try{
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          "on-tertiary-fixed-variant": "#92001c", "surface-container-low": "#f3f4f5", "secondary-fixed": "#ffdeaa",
-          "on-background": "#191c1d", "on-primary": "#ffffff", "primary-fixed": "#d6e3ff", "on-error": "#ffffff",
-          "on-primary-fixed-variant": "#2e476f", "on-secondary-fixed": "#271900", "secondary-fixed-dim": "#ffba2c",
-          "surface-variant": "#e1e3e4", "surface-container-highest": "#e1e3e4", "error-container": "#ffdad6",
-          "surface-container-high": "#e7e8e9", "surface-dim": "#d9dadb", "primary-fixed-dim": "#aec7f7",
-          "tertiary-container": "#730014", "on-tertiary-fixed": "#410007", "background": "#f8f9fa",
-          "inverse-primary": "#aec7f7", "on-secondary-container": "#6b4b00", "tertiary-fixed-dim": "#ffb3b1",
-          "surface-container-lowest": "#ffffff", "on-primary-fixed": "#001b3d", "error": "#ba1a1a",
-          "outline-variant": "#c4c6cf", "on-surface": "#191c1d", "tertiary": "#4b0009", "primary": "#002046",
-          "inverse-surface": "#2e3132", "on-error-container": "#93000a", "inverse-on-surface": "#f0f1f2",
-          "secondary-container": "#feb71a", "surface-bright": "#f8f9fa", "on-surface-variant": "#44474e",
-          "on-secondary-fixed-variant": "#5f4100", "surface": "#f8f9fa", "tertiary-fixed": "#ffdad8",
-          "outline": "#74777f", "on-tertiary-container": "#ff7274", "on-secondary": "#ffffff",
-          "primary-container": "#1b365d", "on-primary-container": "#87a0cd", "surface-container": "#edeeef",
-          "on-tertiary": "#ffffff", "secondary": "#7d5700", "surface-tint": "#465f88"
-        },
-        borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
-        spacing: { unit: "8px", "section-gap": "80px", "container-max": "1200px", "margin-mobile": "16px", "margin-desktop": "48px", gutter: "24px" },
-        fontFamily: {
-          "display-lg": ["Montserrat"], "label-md": ["Inter"], "body-lg": ["Inter"], "display-lg-mobile": ["Montserrat"],
-          caption: ["Inter"], "headline-md": ["Montserrat"], "body-md": ["Inter"], "headline-sm": ["Montserrat"]
-        },
-        fontSize: {
-          "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
-          "label-md": ["14px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "600" }],
-          "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
-          "display-lg-mobile": ["36px", { lineHeight: "1.2", fontWeight: "700" }],
-          caption: ["12px", { lineHeight: "1.4", fontWeight: "400" }],
-          "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
-          "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
-          "headline-sm": ["24px", { lineHeight: "1.4", fontWeight: "600" }]
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fbf9f9",
+                        "secondary": "#775a19",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#474747",
+                        "inverse-primary": "#c8c6c6",
+                        "on-primary-container": "#959494",
+                        "surface-container": "#efeded",
+                        "secondary-container": "#fed488",
+                        "primary-fixed": "#e4e2e1",
+                        "inverse-surface": "#303031",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#785a1a",
+                        "background": "#fbf9f9",
+                        "outline-variant": "#c4c7c7",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "surface-dim": "#dbdad9",
+                        "surface-tint": "#5f5e5e",
+                        "inverse-on-surface": "#f2f0f0",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e9e8e7",
+                        "primary-fixed-dim": "#c8c6c6",
+                        "on-tertiary-container": "#959490",
+                        "on-secondary-fixed": "#261900",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "on-primary": "#ffffff",
+                        "primary": "#181919",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "on-surface-variant": "#444748",
+                        "tertiary": "#181916",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "on-background": "#1b1c1c",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e3e2e2",
+                        "tertiary-fixed": "#e4e2dd",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-container": "#2d2d2d",
+                        "tertiary-container": "#2d2d2a",
+                        "surface-bright": "#fbf9f9",
+                        "secondary-fixed": "#ffdea5",
+                        "outline": "#747878",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#e9c176",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
         }
-      }
-    }
-  }
-}catch(_e){}</script>
+    </script>
+<style>
+        .dotted-leader {
+            flex: 1;
+            border-bottom: 1px dotted #747878;
+            margin: 0 8px 4px 8px;
+        }
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .masonry-grid {
+            display: columns;
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        .img-hover-zoom img {
+            transition: transform .7s ease;
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.08);
+        }
+        .text-gold { color: #D4AF37; }
+        .fill-1 { font-variation-settings: 'FILL' 1; }
+        .hero-bg-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: heroFade 18s ease-in-out infinite;
+            transform: scale(1.05);
+        }
+        .hero-bg-slide:nth-child(1) { animation-name: heroFadeA; }
+        .hero-bg-slide:nth-child(2) { animation-name: heroFadeB; animation-delay: 0s; }
+        .hero-bg-slide:nth-child(3) { animation-name: heroFadeC; animation-delay: 0s; }
+        @keyframes heroFadeA {
+            0%, 28% { opacity: 1; transform: scale(1.08); }
+            33%, 95% { opacity: 0; transform: scale(1.15); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+        @keyframes heroFadeB {
+            0%, 28% { opacity: 0; transform: scale(1.05); }
+            33%, 61% { opacity: 1; transform: scale(1.12); }
+            66%, 100% { opacity: 0; transform: scale(1.18); }
+        }
+        @keyframes heroFadeC {
+            0%, 61% { opacity: 0; transform: scale(1.05); }
+            66%, 94% { opacity: 1; transform: scale(1.12); }
+            100% { opacity: 0; transform: scale(1.18); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-bg-slide { animation: none; opacity: 0; transform: none; }
+            .hero-bg-slide:first-child { opacity: 1; }
+        }
+    
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .booking-option:has(input:checked) {
+            border-color: #D4AF37;
+            background: #f3f4f4;
+        }
+</style>
 </head>
-<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
-
-<nav class="fixed top-0 w-full z-50 bg-gradient-to-r from-primary-fixed/70 via-surface/95 to-secondary-fixed/50 backdrop-blur-md border-b border-secondary-container/40 shadow-sm">
-  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
-    <a class="flex items-center gap-2 font-display-lg text-headline-sm font-bold text-primary" href="#home" data-nav="home">
-      <img alt="" class="h-12 w-auto" src="images/logo.png">Hooz Solution
-    </a>
-    <div class="hidden md:flex items-center gap-8">
-      <a class="nav-link font-body-md text-body-md transition-colors" href="#home" data-nav="home">Home</a>
-      <a class="nav-link font-body-md text-body-md transition-colors" href="#services" data-nav="services">Services</a>
-      <a class="nav-link font-body-md text-body-md transition-colors" href="#portfolio" data-nav="portfolio">Portfolio</a>
-      <a class="nav-link font-body-md text-body-md transition-colors" href="#contact" data-nav="contact">Contact</a>
-      <a href="#contact" data-nav="contact" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md scale-95 active:scale-90 transition-transform hover:bg-primary-container">Get Started</a>
-    </div>
-    <button id="mobile-menu-btn" type="button" class="md:hidden p-2 text-primary" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
-    </button>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden border-t border-secondary-container/40 bg-surface/95 backdrop-blur-md">
-    <div class="flex flex-col px-margin-mobile py-4 gap-1 max-w-container-max mx-auto">
-      <a class="nav-link font-body-md text-body-md py-3 border-b border-outline-variant/20" href="#home" data-nav="home">Home</a>
-      <a class="nav-link font-body-md text-body-md py-3 border-b border-outline-variant/20" href="#services" data-nav="services">Services</a>
-      <a class="nav-link font-body-md text-body-md py-3 border-b border-outline-variant/20" href="#portfolio" data-nav="portfolio">Portfolio</a>
-      <a class="nav-link font-body-md text-body-md py-3 border-b border-outline-variant/20" href="#contact" data-nav="contact">Contact</a>
-      <a href="#contact" data-nav="contact" class="mt-3 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md text-center">Get Started</a>
-    </div>
-  </div>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<header class="w-full top-0 sticky z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-md py-sm">
+<div class="font-headline-md text-headline-md font-medium text-tertiary">JM Hair</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#home">Home</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#services">Services</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#reviews">Reviews</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#about">About</a>
+</div>
+<a class="bg-primary text-on-primary px-md py-sm rounded-lg font-label-md text-label-md hover:bg-secondary transition-colors duration-300" data-booking-link href="https://calendar.app.google/6hwEScWcgjEVg1jT9" rel="noopener noreferrer" target="_blank">
+            Book Now
+        </a>
 </nav>
-
-<!-- HOME -->
-<div id="page-home" class="page-view pt-20">
-  <section class="relative min-h-[870px] flex items-center overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap">
-    <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center relative z-10">
-      <div class="space-y-6">
-        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Empowering Australian Small Businesses with Digital Excellence.</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">We build hard-working digital assets designed specifically to turn local traffic into revenue. No offshore hand-offs, just clean code and clear results.</p>
-        <div class="flex flex-wrap gap-4 pt-4">
-          <a href="#services" data-nav="services" class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:shadow-lg transition-all flex items-center gap-2">View Packages <span class="material-symbols-outlined">arrow_forward</span></a>
-          <a href="#contact" data-nav="contact" class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-all">Book a Call</a>
-        </div>
-      </div>
-      <div class="relative hidden lg:block h-[600px]">
-        <div class="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl rotate-2 transition-transform hover:rotate-0 duration-500">
-          <img alt="Laptop displaying digital analytics" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80">
-        </div>
-        <div class="absolute -bottom-8 -left-8 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/30 p-6 rounded-xl shadow-xl max-w-xs animate-bounce" style="animation-duration: 3s">
-          <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-secondary-container">trending_up</span></div>
-            <span class="font-label-md text-primary font-bold">Nationwide Growth</span>
-          </div>
-          <p class="text-caption text-on-surface-variant">Helping local boutiques across Australia reach 40% more customers online.</p>
-        </div>
-      </div>
-    </div>
-    <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary-fixed/20 to-transparent pointer-events-none"></div>
-  </section>
-  <section class="bg-surface-container-low py-12 border-y border-outline-variant/30">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-8">
-      <p class="font-label-md text-primary opacity-70 uppercase tracking-widest">Proudly supporting businesses across Australia</p>
-      <div class="flex flex-wrap justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all">
-        <span class="font-display-lg text-headline-sm font-bold">LANEWAY CO.</span>
-        <span class="font-display-lg text-headline-sm font-bold">CRAFT &amp; OAK</span>
-        <span class="font-display-lg text-headline-sm font-bold">COASTAL PRESS</span>
-        <span class="font-display-lg text-headline-sm font-bold">URBAN BLOOM</span>
-      </div>
-    </div>
-  </section>
-  <section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface">
-    <div class="max-w-container-max mx-auto">
-      <div class="text-center mb-16 space-y-4">
-        <h2 class="font-headline-md text-headline-md text-primary">Engineered for commercial results</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">We replace vague aesthetic promises with high-performance digital builds. Our work is measured by the volume of customers it delivers to your business.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-          <div class="w-16 h-16 rounded-lg bg-primary-fixed flex items-center justify-center mb-6 group-hover:bg-primary transition-colors"><span class="material-symbols-outlined text-primary group-hover:text-white" style="font-size: 32px;">brush</span></div>
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Custom Design</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">Unique digital identities that capture the soul of your physical storefront. No generic templates, just pure craft.</p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-          <div class="w-16 h-16 rounded-lg bg-secondary-fixed flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors"><span class="material-symbols-outlined text-secondary group-hover:text-white" style="font-size: 32px;">cloud_done</span></div>
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Reliable Hosting</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">Lightning-fast Australian-based servers ensuring your customers have a seamless experience, every single visit.</p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-          <div class="w-16 h-16 rounded-lg bg-tertiary-fixed flex items-center justify-center mb-6 group-hover:bg-tertiary transition-colors"><span class="material-symbols-outlined text-tertiary group-hover:text-white" style="font-size: 32px;">support_agent</span></div>
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Ongoing Support</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">Every line of code is written in Australia. You gain direct access to the engineers building your high-performance digital machinery.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="py-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
-    <div class="max-w-container-max mx-auto bg-primary-container rounded-3xl relative overflow-hidden">
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2">
-        <div class="p-12 md:p-20 flex flex-col justify-center space-y-8">
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-caption">SUCCESS STORY</div>
-          <blockquote class="border-l-4 border-secondary-container pl-8">
-            <p class="font-headline-md text-headline-md text-white italic leading-relaxed">"Hooz Solution transformed how our customers find us. They didn't just build a website; they understood our community's vibe and translated it perfectly to the screen."</p>
-          </blockquote>
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-secondary-container"><img class="w-full h-full object-cover" alt="Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8uvAa_enCMAGHxujF2lzRm54BES_E7zC3jGODN7_pq3_SLxOS1SOJ1NHG9gC0YwT4cXmzS_jDyl5h9HP5aDOkfMJzTEIL1WimwTnph6_YYkwTrcDWGQnSdyWpLcmOdtzWqXB2_x0rgeCkZ11SZKt-XNdgwKgSmqj8NdwgwK8BcSXbJXHIIDLE4pxYJIIpMnoI-u_Npnq_rovG_TJT9N53dVezgJqzGBg4K1jQitgFuxgy2Wh61NrAp8rCwD7AWBsmyGATOkVWpuA"></div>
-            <div>
-              <p class="font-label-md text-white text-body-lg">Sarah Jenkins</p>
-              <p class="font-caption text-on-primary-container">Founder, The Corner Collective - Sydney</p>
-            </div>
-          </div>
-        </div>
-        <div class="hidden lg:block relative min-h-[500px]">
-          <img class="w-full h-full object-cover" alt="Retail interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1zVfjvM5MtfQ2mfiR0tITZgCI9G87mmy22EfLShVC2290lkmr8JfsrfsiWxyjz6ta4A80_74CqC3ZP_TWRTlA0yVSF9ZfO7OSGHipenLDFJdkJyTVTYqS3fIxY19nWCqXFii67tuqOyZC416w1KDL8CzA5HTfdrwiv_iBOP8m9NW-H5L9SNh3fTZbuBKYHTBYK1g5qSa8ZK-cb-JdWbmDJGvdih1ovt2SRZ4nSOASxrX10bHK1pKglS4jK866QXh8Os9XzWOUp6A">
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="py-section-gap px-margin-mobile md:px-margin-desktop text-center relative">
-    <div class="max-w-3xl mx-auto space-y-8">
-      <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Start Your Digital Journey Today</h2>
-      <p class="font-body-lg text-body-lg text-on-surface-variant">Join dozens of Australian businesses growing their reach with Hooz Solution. We treat your website as an active sales asset that operates around the clock.</p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="#contact" data-nav="contact" class="bg-primary text-on-primary px-10 py-5 rounded-lg font-label-md text-label-md hover:scale-105 active:scale-95 transition-all shadow-lg">Get Started Now</a>
-        <a href="#portfolio" data-nav="portfolio" class="bg-white border-2 border-primary text-primary px-10 py-5 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all">View Case Studies</a>
-      </div>
-    </div>
-  </section>
+</header>
+<main>
+<!-- Section: Home (Salon photo slideshow hero) -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden bg-primary" id="home">
+<div class="absolute inset-0 z-0">
+<img alt="" class="hero-bg-slide" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=2000&amp;q=80"/>
+<img alt="" class="hero-bg-slide" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=2000&amp;q=80"/>
+<img alt="" class="hero-bg-slide" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=2000&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/35"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"></div>
 </div>
-
-<!-- SERVICES -->
-<div id="page-services" class="page-view hidden pt-24">
-  <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto text-center">
-    <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-secondary-container/20 text-secondary font-label-md text-caption uppercase tracking-wider">Pricing Plans</div>
-    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Scale Your Australian Business Nationwide</h1>
-    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Transparent packages designed for growing Australian businesses. No hidden fees, just expert digital craftsmanship at competitive national rates.</p>
-  </section>
-  <section class="px-margin-mobile md:px-margin-desktop pb-section-gap max-w-container-max mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-      <div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant flex flex-col">
-        <div class="mb-8"><h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Essential</h3><div class="flex items-baseline gap-1"><span class="text-headline-md font-bold text-primary">$49</span><span class="text-on-surface-variant font-body-md">/mo</span></div></div>
-        <ul class="space-y-4 mb-10 flex-grow text-on-surface-variant text-sm">
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Simple landing page</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>National cloud hosting</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>SSL Certificate</li>
-        </ul>
-        <a href="#contact" data-nav="contact" class="block text-center w-full py-4 rounded-lg border border-primary text-primary font-label-md hover:bg-primary hover:text-on-primary transition-colors">Start Essential</a>
-      </div>
-      <div class="bg-primary p-8 rounded-xl border-2 border-secondary-container shadow-xl scale-105 flex flex-col relative overflow-hidden">
-        <div class="absolute top-4 right-4 bg-secondary-container text-secondary font-label-md text-[10px] px-3 py-1 rounded-full uppercase">Most Popular</div>
-        <div class="mb-8"><h3 class="font-headline-sm text-headline-sm text-on-primary mb-2">Business</h3><div class="flex items-baseline gap-1"><span class="text-headline-md font-bold text-secondary-fixed">$99</span><span class="text-primary-fixed-dim font-body-md">/mo</span></div></div>
-        <ul class="space-y-4 mb-10 flex-grow text-on-primary text-sm">
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>Full multi-page website</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>Australia-wide SEO strategy</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>24/7 National Priority Support</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>Monthly content updates</li>
-        </ul>
-        <a href="#contact" data-nav="contact" class="block text-center w-full py-4 rounded-lg bg-secondary-container text-on-secondary-container font-bold font-label-md shadow-lg hover:brightness-110 transition-all">Go Pro Business</a>
-      </div>
-      <div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant flex flex-col">
-        <div class="mb-8"><h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">E-commerce</h3><div class="flex items-baseline gap-1"><span class="text-headline-md font-bold text-primary">$149</span><span class="text-on-surface-variant font-body-md">/mo</span></div></div>
-        <ul class="space-y-4 mb-10 flex-grow text-on-surface-variant text-sm">
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Full Online Store</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>AUD Payment Integration</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>National Shipping Config</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Abandoned Cart Recovery</li>
-        </ul>
-        <a href="#contact" data-nav="contact" class="block text-center w-full py-4 rounded-lg border border-primary text-primary font-label-md hover:bg-primary hover:text-on-primary transition-colors">Start Selling</a>
-      </div>
-    </div>
-  </section>
-  <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-3xl mx-auto">
-    <h2 class="font-headline-md text-headline-md text-primary mb-12 text-center">Frequently Asked Questions</h2>
-    <div class="space-y-6" id="faq-list">
-      <details class="group bg-surface-container p-6 rounded-lg cursor-pointer transition-all hover:bg-surface-container-high" open>
-        <summary class="flex justify-between items-center font-label-md text-on-surface list-none">How long does it take to launch?<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span></summary>
-        <p class="mt-4 text-on-surface-variant leading-relaxed">For our Essential plan, we typically launch within 7-10 business days. For more complex Business or E-commerce sites, the timeline is usually 3-5 weeks.</p>
-      </details>
-      <details class="group bg-surface-container p-6 rounded-lg cursor-pointer transition-all hover:bg-surface-container-high">
-        <summary class="flex justify-between items-center font-label-md text-on-surface list-none">Do I own my domain and content?<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span></summary>
-        <p class="mt-4 text-on-surface-variant leading-relaxed">Absolutely. You maintain 100% ownership of your domain and all content.</p>
-      </details>
-      <details class="group bg-surface-container p-6 rounded-lg cursor-pointer transition-all hover:bg-surface-container-high">
-        <summary class="flex justify-between items-center font-label-md text-on-surface list-none">Can I switch plans later?<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span></summary>
-        <p class="mt-4 text-on-surface-variant leading-relaxed">Yes, you can upgrade or downgrade your plan at any time without downtime.</p>
-      </details>
-    </div>
-  </section>
-  <section class="bg-primary py-24 text-center px-margin-mobile">
-    <div class="max-w-2xl mx-auto">
-      <h2 class="font-display-lg text-headline-md md:text-display-lg text-on-primary mb-6">Ready to Elevate Your Digital Presence?</h2>
-      <p class="text-primary-fixed-dim mb-10 font-body-lg">Join 50+ Australian businesses who trust Hooz Solution.</p>
-      <div class="flex flex-col md:flex-row justify-center gap-4">
-        <a href="#contact" data-nav="contact" class="bg-secondary-container text-on-secondary-container px-10 py-4 rounded-lg font-bold font-label-md shadow-lg hover:scale-105 transition-transform">Start Your Project</a>
-        <a href="#contact" data-nav="contact" class="border border-on-primary text-on-primary px-10 py-4 rounded-lg font-label-md hover:bg-on-primary/10 transition-colors">Book a Free Call</a>
-      </div>
-    </div>
-  </section>
+<div class="relative z-10 max-w-container-max mx-auto px-md w-full">
+<div class="max-w-2xl">
+<span class="font-label-md text-label-md text-secondary-fixed-dim tracking-widest block mb-sm">EST. 2024 • ARTISTRY IN MOTION</span>
+<h1 class="font-display-lg text-display-lg text-surface-bright mb-md leading-tight drop-shadow-lg">
+                    Elevated Hair <br/> For The <span class="italic font-normal">Modern Soul</span>.
+                </h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-lg max-w-lg drop-shadow">
+                    Expert styling that honors your individuality. Experience a sanctuary of precision, passion, and professional luxury.
+                </p>
+<div class="flex flex-col sm:flex-row gap-md">
+<a class="bg-surface-bright text-primary px-xl py-md rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-all duration-300 flex items-center justify-center gap-sm group shadow-lg" data-booking-link href="https://calendar.app.google/6hwEScWcgjEVg1jT9" rel="noopener noreferrer" target="_blank">
+                        Book Now
+                        <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="border border-white/70 bg-black/25 backdrop-blur-sm text-white px-xl py-md rounded-lg font-label-md text-label-md hover:bg-white/15 transition-all duration-300 text-center" href="#services">
+                        Explore Services
+                    </a>
 </div>
-
-<!-- PORTFOLIO -->
-<div id="page-portfolio" class="page-view hidden pt-24">
-  <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto text-center">
-    <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md">Australia's Nationwide Digital Partner</div>
-    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-primary">Empowering Businesses Across Australia</h1>
-    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">We bridge the gap between high-end digital craftsmanship and local business growth.</p>
-  </section>
-  <section class="px-margin-mobile md:px-margin-desktop pb-section-gap max-w-container-max mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-      <div class="group relative overflow-hidden rounded-xl border border-outline-variant/20 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
-        <div class="aspect-[4/3] overflow-hidden"><img alt="Sydney Blooms" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5gDK0jP3lModubzAY1DMShwiJ9flfvhhIVyQgLDMdXqax79jw61PwhPMZxLBUSix4VdBngPSNcqe044laO8F_pr-WnyoFFoXbwfRKnhVpcz1O14pig7zV3WsKY_BWZzJxUhBI39DMOsS0JIw8jgDUvMmF5VA9EzqjLnUUCGKAp_sdQ-brWu3CuY6WoQwuc8z4S4cBQCq0174WLgFUnyaV1-Srnso2wd4-4xAqZ4oZZiSCyvrdO4mc66bXMYT5COumtzoXB-yHr9A"></div>
-        <div class="p-6"><h3 class="font-headline-sm text-headline-sm text-primary mb-2">Sydney Blooms</h3><p class="font-body-md text-body-md text-on-surface-variant">A high-performance e-commerce experience for Sydney's luxury gift market.</p></div>
-      </div>
-      <div class="group relative overflow-hidden rounded-xl border border-outline-variant/20 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
-        <div class="aspect-[4/3] overflow-hidden"><img alt="Perth Coffee Co" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYU-I95fAdY-J9FDUDxORxnAzKVJ6NTo-_IONhDW6QgxKHiermRnPwV3lHqR8nhXGk_-s-3Qb-w2scJ2hicq2GgQk7oMqWKBzC6n_WbT8yOUOxFTCQ_rLjWS3t_T6Upvky4GJVFOm8ofYYXZv-f0wE66gR0poi73eAMZF9x3seGfQXqjHfTpRZpg6ArjIH9oKyrQKMDvfNzaA6vAwDk8d-EffzCG3DQyKyfPraZkoboD1jua0SiCgEoLFwJW1NdqSpnu57CjvvjbI"></div>
-        <div class="p-6"><h3 class="font-headline-sm text-headline-sm text-primary mb-2">Perth Coffee Co</h3><p class="font-body-md text-body-md text-on-surface-variant">A mobile-first ordering platform for Perth's vibrant cafe culture.</p></div>
-      </div>
-      <div class="group relative overflow-hidden rounded-xl border border-outline-variant/20 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
-        <div class="aspect-[4/3] overflow-hidden"><img alt="Brisbane Style Hub" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD89GGWy5jpDFIoqYMT9i-cgf4KODllwq2K8RTx-X2AmpUrqqPb2ie9wrvPSQVxr-SauohwyvVOyoyPqtOpq5o7lZ23gO3MXBd_WIZjBlVh7ePB1Nkw1uV71SJiMp8CweK6EBOWuMWxdoBPczwBQbfKr--19bCfsJr6gzP98cHfgxCnv7tGahOW2sXR0sMrJbLMFy0EgS9x8Yi7Ul9M03RfF04GTgl0en3nppF7OLPQ-ewB-esnlzo4VJOH93khTEx6__WViiaf-LE"></div>
-        <div class="p-6"><h3 class="font-headline-sm text-headline-sm text-primary mb-2">Brisbane Style Hub</h3><p class="font-body-md text-body-md text-on-surface-variant">A refined luxury retail experience for Brisbane's leading fashion designers.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="bg-primary py-section-gap relative overflow-hidden">
-    <div class="relative z-10 px-margin-mobile text-center max-w-container-max mx-auto">
-      <h2 class="font-headline-md text-headline-md text-on-primary mb-6">Ready to transform your Australian presence?</h2>
-      <p class="font-body-lg text-body-lg text-on-primary-container mb-10 max-w-2xl mx-auto">Join the ranks of Australia's finest digital storefronts.</p>
-      <a href="#contact" data-nav="contact" class="inline-block bg-secondary-container text-on-secondary-container px-8 py-4 rounded-lg font-label-md hover:scale-105 transition-transform shadow-lg">Book a Call</a>
-    </div>
-  </section>
 </div>
-
-<!-- CONTACT -->
-<div id="page-contact" class="page-view hidden pt-32 pb-section-gap">
-  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-    <div class="mb-16">
-      <span class="font-label-md text-secondary tracking-widest uppercase mb-4 block">Ready to Begin?</span>
-      <h1 class="font-display-lg text-display-lg text-primary mb-6">Let's Grow Together</h1>
-      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">From boutique startups to established enterprises across Australia, we're here to elevate your digital presence.</p>
-    </div>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
-      <div class="lg:col-span-5 space-y-12">
-        <section>
-          <h2 class="font-headline-sm text-headline-sm text-primary mb-6">Local Roots, Global Standards</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">Hooz Solution was founded on the belief that businesses across Australia deserve digital tools that are as innovative and reliable as they are.</p>
-          <div class="space-y-6">
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined">location_on</span></div>
-              <div><h4 class="font-label-md text-primary">Headquarters</h4><p class="font-body-md text-on-surface-variant">Level 12, 123 Collins St<br>Melbourne VIC 3000, Australia</p></div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined">mail</span></div>
-              <div><h4 class="font-label-md text-primary">Inquiries</h4><p class="font-body-md text-on-surface-variant">admin@hoozsolution.com</p></div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined">call</span></div>
-              <div><h4 class="font-label-md text-primary">Phone</h4><p class="font-body-md text-on-surface-variant">0433 195 7590</p></div>
-            </div>
-          </div>
-        </section>
-      </div>
-      <div class="lg:col-span-7">
-        <div class="bg-surface-container-lowest p-8 md:p-12 rounded-xl shadow-sm border border-outline-variant/30">
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-8">Start Your National Journey</h3>
-          <form action="https://formsubmit.co/ajax/admin@hoozsolution.com" class="space-y-6" id="contactForm" method="POST">
-            <input name="_subject" type="hidden" value="Start Your National Journey — New Inquiry">
-            <input name="_template" type="hidden" value="table">
-            <input name="_captcha" type="hidden" value="false">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="name">Full Name</label><input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="name" name="name" placeholder="John Doe" required type="text"></div>
-              <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="business">Business Name</label><input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="business" name="business" placeholder="Your Business" required type="text"></div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="email">Email</label><input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="email" name="email" placeholder="you@business.com" required type="email"></div>
-              <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="website">Website (Optional)</label><input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="website" name="website" placeholder="https://example.com" type="url"></div>
-            </div>
-            <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="message">Your Message</label><textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none resize-none" id="message" name="message" placeholder="Tell us about your project..." required rows="5"></textarea></div>
-            <p class="hidden text-sm text-red-600" id="formError" role="alert"></p>
-            <button class="w-full md:w-auto bg-secondary-container text-on-secondary-container px-10 py-4 rounded-lg font-label-md hover:bg-secondary-fixed transition-colors shadow-sm active:scale-[0.98]" type="submit">Book a Consultation</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
-
-<footer class="bg-primary text-on-primary">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
-    <div class="space-y-6">
-      <div class="font-display-lg text-headline-sm font-bold text-secondary-fixed">Hooz Solution</div>
-      <p class="text-on-primary/80 font-body-md">Empowering Australian small businesses with premium digital solutions.</p>
-    </div>
-    <div class="space-y-4">
-      <h4 class="font-label-md uppercase tracking-widest text-secondary-fixed">Navigation</h4>
-      <ul class="space-y-2">
-        <li><a class="footer-link text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#home" data-nav="home">Home</a></li>
-        <li><a class="footer-link text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#services" data-nav="services">Services</a></li>
-        <li><a class="footer-link text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#portfolio" data-nav="portfolio">Portfolio</a></li>
-        <li><a class="footer-link text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#contact" data-nav="contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="space-y-4">
-      <h4 class="font-label-md uppercase tracking-widest text-secondary-fixed">Support</h4>
-      <ul class="space-y-2">
-        <li><a class="text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#">Terms of Service</a></li>
-        <li><a class="text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#">Privacy Policy</a></li>
-        <li><a class="footer-link text-on-primary/80 hover:text-on-primary hover:underline transition-all font-body-md" href="#contact" data-nav="contact">Support</a></li>
-      </ul>
-    </div>
-    <div class="space-y-4">
-      <h4 class="font-label-md uppercase tracking-widest text-secondary-fixed">Newsletter</h4>
-      <p class="text-on-primary/80 text-caption">Get digital tips for your shop.</p>
-      <form class="flex gap-2" onsubmit="return false">
-        <input class="bg-primary-container border-none rounded px-4 py-2 w-full text-white placeholder:text-white/50 focus:ring-2 focus:ring-secondary-container" placeholder="Email" type="email">
-        <button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded font-label-md" type="button">Join</button>
-      </form>
-    </div>
-  </div>
-  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-white/10 text-center">
-    <p class="text-on-primary/60 font-caption">© 2024 Hooz Solution. Proudly supporting Australia's local shopfronts.</p>
-  </div>
+</section>
+<!-- Section: Services (Curated Services Grid) -->
+<section class="py-xl bg-surface reveal-element" id="services">
+<div class="max-w-container-max mx-auto px-md">
+<div class="text-center mb-xl">
+<span class="inline-block px-sm py-xs border border-secondary text-secondary font-label-sm text-label-sm rounded-full mb-md uppercase tracking-widest">Premium Artistry</span>
+<h2 class="font-headline-lg text-headline-lg mb-sm">Our Curated Services</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Discover a bespoke experience tailored to your unique style. We blend professional expertise with warm hospitality in every treatment.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl mb-xl">
+<div class="lg:col-span-5">
+<div class="relative h-[500px] mb-md overflow-hidden rounded-lg group">
+<img alt="Salon interior" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW_sM7hydAEQSsFz6olAIILXQRn9sSh92q1IfvsVFm4ujxzzgiUGYUTSHOwn24EBYd68xm7aORyOkPm3WhtG88Eh02QqZuFlKTuLfrb0qtoicc2jwM-_Ke4maP_UXlYehRJUIeTKBCOaSZD3XRUEOZ8CJINhExnoWgwpWps7PEEvpfx9oeJ0c2FnE_7_Q3JvOWwErhqc3Iqr9ACZI2KKl94h0KxvRw3lIy47goioMP7jt548mRz-Ie8NNaQlJFWJhmBU9NN8aAYak7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-lg">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">The Signature Cut</h3>
+<p class="text-white/80 font-body-md text-body-md">Precision shaping that evolves with your lifestyle.</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col justify-center">
+<div class="mb-lg">
+<h3 class="font-headline-md text-headline-md text-secondary mb-md border-b border-outline-variant pb-xs">Haircuts</h3>
+<div class="space-y-md">
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Wash, Cut &amp; Style</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">From $85</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">60 min · Personalized consultation, precision cut, and signature styling.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">The Gentleman's Cut</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">$55</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">45 min · Tailored scissor or clipper work including scalp therapy.</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Express Blowout</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">$45</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">30 min · Wash and professional styling for a polished look.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-low p-lg border border-outline-variant rounded-lg">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-secondary fill-1">palette</span>
+<h3 class="font-headline-md text-headline-md text-secondary">Coloring</h3>
+</div>
+<div class="space-y-lg">
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Full Highlights</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">From $180</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">120 min</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Balayage</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">From $210</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">150 min</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Root Touch-up</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">$95</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">60 min</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg border border-outline-variant rounded-lg">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-secondary fill-1">spa</span>
+<h3 class="font-headline-md text-headline-md text-secondary">Treatments</h3>
+</div>
+<div class="space-y-lg">
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Deep Conditioning</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">$40</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">30 min</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Keratin Treatment</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">From $250</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">150 min</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-end">
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Scalp Therapy</span>
+<div class="dotted-leader"></div>
+<span class="font-label-md text-label-md text-secondary">$55</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">45 min</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Gallery (Masonry Artistry) -->
+<section class="py-xl bg-surface-container-lowest reveal-element" id="gallery">
+<div class="max-w-container-max mx-auto px-md">
+<header class="mb-xl text-center md:text-left flex flex-col md:flex-row md:items-end md:justify-between gap-md">
+<div class="max-w-2xl">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-xs block">Visual Artistry</span>
+<h2 class="font-headline-lg text-headline-lg md:text-display-lg md:font-display-lg text-primary mb-sm leading-tight">Curated Excellence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">A showcase of precision techniques, bespoke color transformations, and our serene environment.</p>
+</div>
+<div class="flex items-center gap-xs">
+<a class="flex items-center gap-2 text-secondary font-label-md text-label-md group" href="#">
+                        View on Instagram
+                        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">open_in_new</span>
+</a>
+</div>
+</header>
+<div class="masonry-grid">
+<div class="masonry-item group">
+<div class="img-hover-zoom relative bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Signature Balayage" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATxLEGCj1-cIS65W1wFyYq3qt4MkSVUr3zTrYd2pmezAV7hspNhi3AMBNMJpf2hbiI6EHSKcS8UhR4YN8lIUNpEPjkGd4_NYi2Ix5QSSUEn8BskyJb9LNbU_3n5-7rTmi6ouzMhjV_WlbWKX3At6OCH1LvWMYpz71SgaY_OpJ96uGqG67Y_z_MMMXPbigwYi01lDx4iwVn1SerCmuX3xZsqsLMf_cpc9Mrav4aD4NYNVY3GmTFJZ7l8DFRdABZEuLyN5en5DQm6II4"/>
+</div>
+</div>
+<div class="masonry-item group">
+<div class="img-hover-zoom relative bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="The Studio" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtQV6-N0QQ1y5BcX9tydvT85awOhNzbywxHW88-uFRs2D1aufhBHc2-seg63c3QFBWN3RyNKyfi1sC9pAt64eY2ZUclDRNlcTDfUd3IoDwXhVxQkkT41TgrEQ7ZTmlpaP9e1fP50eoNGzFky7oyZhj8B9k6MX54DyU0knHhNceGlEB0_rH5n9hl5_i8X0-hgMBmWcJl92yIZlvqxHB7PCHtRDBEmYOUfI7hm-UGTW5GR4NneSm7cAcrpzhdVYNh7Jh2Y6mC9RRhklT"/>
+</div>
+</div>
+<div class="masonry-item group">
+<div class="img-hover-zoom relative bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Precision Artistry" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE4R4S_-cFjfLRtkuPOB6IVTYB-WKVH-yJkiM9_LS9NXj6hKG2z48hfUt2JcoHamCBHN6ZIED7TXLdH3_QcmbDJLkrM_BVQe5fw5DNt31MDd1Ncd7okS5xScKbAP_T35kIrGV4aoFNagA_cUkuHQv7nqbmTaWUfkmoJ1oeXkx6af--9jl-L34P9-KBFkvz_eUFOCnCEil0WKmAtIDKg-2j7SBP6Iy5Mviyg_oQhMe_XxHUV1mJ_-HNkX4jRJtNtQdZ48zvY_WB9p5U"/>
+</div>
+</div>
+<div class="masonry-item group">
+<div class="img-hover-zoom relative bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Sun-Kissed Volume" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhyEp2zDXq9ZlJjOnoOBPSsSzS3wJSzD4yTdu2iZZxekq_c_DOZZluoz208pCkCabGFC8FWScFO9YMxAsn3Hab0vj_63TbpXcXHvTm5IZcquLiQTJffazcUzTe1y0L3Q8lun0A31CY08IL1QliVcEn3g8JrOHJ9LYRR-gt_M3xsH3OP-0EF_L_puuU_459H58Ap8fUvmGV8-wlsyO4KiwaRgLTtwuBwt6rLXpAeaa2wdgA8E2b08W55cpMhpVoXGTKgVOoth9ca2j6"/>
+</div>
+</div>
+<div class="masonry-item group">
+<div class="img-hover-zoom relative bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Curated Care" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIMT9VOcF8a3vUNGPGdg1KNx0_fMaeoqJTnJ8Lug_DY4ZSz5lDnYsObdiYjY3rGktHVVsL1tpMj7fdpXGh0x9KEKItrv6QxTm6Gw2gQZWRu3ynpvKL4UJ8qHtfaKCz5qWFo7eTfau6lE_p5M8KYy97cE47_8Nmdk8LS2GIH2gqtgotufGNZhgDmh_vrqhgG_z-4QDh9q62jV4b9hoqWsZSP9xCbtRIBf5Nu_tAKc7W3Uo-bP6wt3P0Wj2Q7HROtKQjkY5ld5d-Y0Cw"/>
+</div>
+</div>
+<div class="masonry-item group">
+<div class="img-hover-zoom relative bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Evening Couture" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe0bsLINKXQNX06ptwtMYsANT4p9nqNSml4PYI7ZGp1tGGWeWA10A1NdW27N_4ZOGCnSO3Qim1PwgTP8SJVtloi9CI5hj3LI6p0V66i25AAkH4CDmubNy2aGpCiIoZNc8465c3mPWqDUlBMX7Sl_oE5CqARtm0JlyMAU2pns8gaCO2mSRqX7h9K9H2RMGnNMctubJUaZCo3QqUgsL-zo02rTv5ynSuY1p1hJrceha-qjapkoqRkuU_yJ6bnQT7ZK7MW8m_SrT_acWG"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Google Reviews -->
+<section class="py-xl bg-surface reveal-element" id="reviews">
+<div class="max-w-container-max mx-auto px-md">
+<div class="flex flex-col items-center text-center mb-xl">
+<div class="inline-flex items-center gap-3 mb-md">
+<svg aria-hidden="true" class="w-8 h-8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-md text-label-md tracking-widest uppercase text-on-surface-variant">Google Reviews</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-md">What Our Clients Say</h2>
+<div class="inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-white border border-outline-variant rounded-2xl px-6 py-4 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="font-headline-md text-headline-md text-primary leading-none">4.6</span>
+<div class="text-left">
+<div class="flex text-[#FBBC04] gap-0.5" aria-label="4.6 out of 5 stars">
+<span class="material-symbols-outlined text-[20px] fill-1">star</span>
+<span class="material-symbols-outlined text-[20px] fill-1">star</span>
+<span class="material-symbols-outlined text-[20px] fill-1">star</span>
+<span class="material-symbols-outlined text-[20px] fill-1">star</span>
+<span class="material-symbols-outlined text-[20px]">star_half</span>
+</div>
+<p class="font-label-sm text-on-surface-variant mt-0.5">Based on 92 Google reviews</p>
+</div>
+</div>
+<div class="hidden sm:block w-px h-10 bg-outline-variant"></div>
+<a class="inline-flex items-center gap-2 font-label-md text-label-md text-[#4285F4] hover:underline" href="https://www.google.com/maps/search/?api=1&amp;query=JM+Hair+391a+Belmore+Rd+Balwyn+North+VIC+3104" rel="noopener noreferrer" target="_blank">
+                View on Google
+                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<article class="bg-white p-lg border border-outline-variant rounded-2xl flex flex-col h-full shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-sm mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-[#4285F4] text-white flex items-center justify-center font-bold text-sm">T</div>
+<div>
+<p class="font-label-md text-primary leading-tight">The Next Meal</p>
+<p class="font-label-sm text-on-surface-variant">Local Guide · Google</p>
+</div>
+</div>
+<svg aria-hidden="true" class="w-5 h-5 shrink-0 mt-1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+</div>
+<div class="flex text-[#FBBC04] mb-sm gap-0.5">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+</div>
+<p class="font-body-md text-on-surface flex-grow">"I have had my grey roots dyed by Eric multiple times and he's very attentive. JM don't overcharge like other salons. I also had digital perm done by Victoria, 3 mths on and my hair still looks wavey..."</p>
+</article>
+<article class="bg-white p-lg border border-outline-variant rounded-2xl flex flex-col h-full shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-sm mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-[#EA4335] text-white flex items-center justify-center font-bold text-sm">W</div>
+<div>
+<p class="font-label-md text-primary leading-tight">Widiana Hoe</p>
+<p class="font-label-sm text-on-surface-variant">Local Guide · Google</p>
+</div>
+</div>
+<svg aria-hidden="true" class="w-5 h-5 shrink-0 mt-1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+</div>
+<div class="flex text-[#FBBC04] mb-sm gap-0.5">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+</div>
+<p class="font-body-md text-on-surface flex-grow">"Victoria and Eric have been great, very honest and reliable. They have been looking after my family for more than 5 years. Always satisfied with the result and care."</p>
+</article>
+<article class="bg-white p-lg border border-outline-variant rounded-2xl flex flex-col h-full shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-sm mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-[#34A853] text-white flex items-center justify-center font-bold text-sm">X</div>
+<div>
+<p class="font-label-md text-primary leading-tight">Xiao Mie</p>
+<p class="font-label-sm text-on-surface-variant">Local Guide · Google</p>
+</div>
+</div>
+<svg aria-hidden="true" class="w-5 h-5 shrink-0 mt-1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+</div>
+<div class="flex text-[#FBBC04] mb-sm gap-0.5">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+</div>
+<p class="font-body-md text-on-surface flex-grow">"A 5-star experience of professional hair care and artistry. Highly recommended for their meticulousness and expertise."</p>
+</article>
+</div>
+</div>
+</section>
+<!-- Section: About Us (Story + Map) -->
+<section class="py-xl bg-surface-container-lowest reveal-element" id="about">
+<div class="max-w-container-max mx-auto px-md grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="order-2 lg:order-1">
+<div class="aspect-video w-full rounded-lg overflow-hidden border border-outline-variant shadow-lg grayscale hover:grayscale-0 transition-all duration-700">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=391a%20Belmore%20Rd%2C%20Balwyn%20North%20VIC%203104&amp;z=15&amp;output=embed" style="border:0" title="JM Hair location map"></iframe>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<span class="font-label-md text-secondary uppercase tracking-widest mb-xs block">Our Heritage</span>
+<h2 class="font-headline-lg text-headline-lg mb-md">A Legacy of Excellence</h2>
+<p class="font-body-lg text-on-surface-variant mb-md leading-relaxed">
+                    At JM Hair, we believe that hair is the ultimate form of self-expression. Founded in 2024, our boutique studio was born from a passion for combining classical techniques with modern artistry.
+                </p>
+<p class="font-body-lg text-on-surface-variant mb-lg leading-relaxed">
+                    Our lead stylists, Victoria and Eric, bring over a decade of international experience to Balwyn North. We pride ourselves on creating a serene, luxurious environment where every client receives a bespoke consultation and results that reflect their unique personality.
+                </p>
+<div class="grid grid-cols-2 gap-md py-md border-t border-outline-variant">
+<div>
+<p class="font-label-md text-secondary uppercase">Mon - Sat</p>
+<p class="font-body-md text-primary">10:00 AM - 7:00 PM</p>
+</div>
+<div>
+<p class="font-label-md text-secondary uppercase">Sunday</p>
+<p class="font-body-md text-primary">By Appointment</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Booking -->
+<section class="py-xl bg-surface reveal-element border-t border-outline-variant" id="booking">
+<div class="max-w-container-max mx-auto px-md">
+<div class="text-center mb-xl max-w-2xl mx-auto">
+<span class="inline-block px-sm py-xs border border-secondary text-secondary font-label-sm text-label-sm rounded-full mb-md uppercase tracking-widest">Book Online</span>
+<h2 class="font-headline-lg text-headline-lg mb-sm">Reserve Your Appointment</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Pick your service, stylist, and time. Each service is booked for its own duration, so your slot is always the right length.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+<div class="lg:col-span-8">
+<div class="h-full rounded-2xl border border-outline-variant bg-surface-container-lowest p-xl flex flex-col justify-center items-center text-center shadow-sm">
+<div class="mb-md flex h-16 w-16 items-center justify-center rounded-full bg-secondary-fixed/40">
+<span class="material-symbols-outlined text-secondary text-4xl">event_available</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-sm">Choose your service &amp; time</h3>
+<p class="font-body-md text-on-surface-variant max-w-md mb-lg">Our online booking shows real-time availability for every service — from a 30-minute blowout to a 150-minute balayage. You’ll receive an instant email confirmation and a reminder before your visit.</p>
+<a class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-xl py-md rounded-lg font-label-md text-label-md hover:bg-secondary transition-colors shadow-sm" data-booking-link href="https://calendar.app.google/6hwEScWcgjEVg1jT9" rel="noopener noreferrer" target="_blank">
+                Book an Appointment
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+</a>
+<p class="font-label-sm text-on-surface-variant mt-md">Opens our secure booking page in a new tab</p>
+</div>
+</div>
+<aside class="lg:col-span-4 space-y-md flex flex-col">
+<div class="border border-outline-variant p-md rounded-2xl bg-surface-container-lowest shadow-sm flex-1">
+<h3 class="font-headline-md text-headline-md mb-md">Studio hours</h3>
+<div class="space-y-sm mb-md">
+<div class="flex justify-between gap-sm"><span class="font-label-md text-on-surface-variant">Mon – Sat</span><span class="font-body-md">10:00 AM – 7:00 PM</span></div>
+<div class="flex justify-between gap-sm"><span class="font-label-md text-on-surface-variant">Sunday</span><span class="font-body-md">By appointment</span></div>
+</div>
+<p class="font-body-md text-on-surface-variant mb-md">391a Belmore Rd, Balwyn North VIC 3104</p>
+</div>
+<div class="p-md bg-tertiary text-on-tertiary rounded-2xl flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-fixed mt-0.5">verified_user</span>
+<p class="font-label-sm">Every confirmed booking is added to the salon calendar automatically, and you’ll get an email confirmation straight away.</p>
+</div>
+</aside>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-tertiary text-on-tertiary border-t border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-start max-w-container-max mx-auto px-md py-lg gap-md">
+<div class="space-y-sm">
+<span class="font-headline-md text-headline-md text-primary-fixed">JM Hair</span>
+<p class="font-body-md text-body-md text-tertiary-fixed-dim max-w-xs">Artistry, precision, and the ultimate luxury hair care experience in Balwyn North.</p>
+</div>
+<div class="grid grid-cols-2 gap-xl">
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-secondary-fixed mb-xs">Explore</span>
+<a class="font-label-sm text-tertiary-fixed-dim hover:text-secondary-fixed-dim" href="#services">Services</a>
+<a class="font-label-sm text-tertiary-fixed-dim hover:text-secondary-fixed-dim" href="#gallery">Gallery</a>
+<a class="font-label-sm text-tertiary-fixed-dim hover:text-secondary-fixed-dim" href="#booking">Book Online</a>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-secondary-fixed mb-xs">Legal</span>
+<a class="font-label-sm text-tertiary-fixed-dim hover:text-secondary-fixed-dim" href="#">Privacy</a>
+<a class="font-label-sm text-tertiary-fixed-dim hover:text-secondary-fixed-dim" href="#">Terms</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-md py-sm border-t border-tertiary-container text-center md:text-left">
+<p class="font-label-sm text-tertiary-fixed-dim">© 2024 JM Hair. Excellence in Artistry.</p>
+</div>
 </footer>
-
-<div aria-hidden="true" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" id="successModal">
-  <div class="absolute inset-0 bg-primary/50 backdrop-blur-sm" data-modal-close></div>
-  <div aria-labelledby="successModalTitle" aria-modal="true" class="relative w-full max-w-md rounded-xl bg-surface-container-lowest p-8 shadow-xl border border-outline-variant/30 text-center" role="dialog">
-    <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container"><span class="material-symbols-outlined text-3xl">check_circle</span></div>
-    <h3 class="font-headline-sm text-headline-sm text-primary mb-3" id="successModalTitle">Inquiry Sent</h3>
-    <p class="font-body-md text-on-surface-variant mb-8">Thanks for reaching out. We've received your enquiry and will get back to you shortly.</p>
-    <button class="w-full bg-primary text-on-primary px-8 py-3 rounded-lg font-label-md hover:bg-primary-container transition-colors" data-modal-close type="button">OK</button>
-  </div>
-</div>
-
 <script>
 (function () {
-  const ROUTES = ['home', 'services', 'portfolio', 'contact'];
-  const pages = Object.fromEntries(ROUTES.map(r => [r, document.getElementById('page-' + r)]));
-  const navLinks = document.querySelectorAll('.nav-link');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileIcon = document.getElementById('mobile-menu-icon');
+  // Single source of truth for every "Book" button on the page.
+  // Replace with the Fresha booking link (Fresha > Online booking > Share link) once the salon profile is live.
+  const BOOKING_URL = 'https://calendar.app.google/6hwEScWcgjEVg1jT9';
 
-  const ACTIVE = 'text-primary font-bold border-b-2 border-secondary-container';
-  const INACTIVE = 'text-on-surface-variant hover:text-primary';
-
-  function getRoute() {
-    const hash = (location.hash || '#home').slice(1);
-    return ROUTES.includes(hash) ? hash : 'home';
-  }
-
-  function closeMobileMenu() {
-    if (!mobileMenu || !mobileBtn || !mobileIcon) return;
-    mobileMenu.classList.add('hidden');
-    mobileBtn.setAttribute('aria-expanded', 'false');
-    mobileIcon.textContent = 'menu';
-  }
-
-  function updateNav(route) {
-    navLinks.forEach(link => {
-      const isActive = link.dataset.nav === route;
-      link.className = 'nav-link font-body-md text-body-md transition-colors py-3 border-b border-outline-variant/20';
-      if (link.closest('#mobile-menu')) {
-        link.className = 'nav-link font-body-md text-body-md py-3 border-b border-outline-variant/20';
-      }
-      if (isActive) {
-        link.classList.add(...ACTIVE.split(' '));
-      } else {
-        link.classList.add(...INACTIVE.split(' '));
-      }
-      if (!link.closest('#mobile-menu') && isActive) {
-        link.classList.remove('border-outline-variant/20', 'py-3');
-      }
-      if (!link.closest('#mobile-menu') && !isActive) {
-        link.classList.remove('border-b-2', 'border-secondary-container', 'font-bold');
-      }
-    });
-    document.title = 'Hooz Solution — ' + route.charAt(0).toUpperCase() + route.slice(1);
-  }
-
-  function navigate(route, scroll) {
-    ROUTES.forEach(r => {
-      if (pages[r]) pages[r].classList.toggle('hidden', r !== route);
-    });
-    updateNav(route);
-    if (scroll !== false) window.scrollTo(0, 0);
-    closeMobileMenu();
-  }
-
-  window.addEventListener('hashchange', () => navigate(getRoute()));
-  document.addEventListener('click', e => {
-    const link = e.target.closest('[data-nav]');
-    if (!link) return;
-    e.preventDefault();
-    const route = link.dataset.nav;
-    if (location.hash === '#' + route) {
-      navigate(route);
-    } else {
-      location.hash = route;
-    }
+  document.querySelectorAll('[data-booking-link]').forEach(link => {
+    link.href = BOOKING_URL;
   });
-
-  if (mobileBtn) {
-    mobileBtn.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('hidden') === false;
-      mobileBtn.setAttribute('aria-expanded', String(isOpen));
-      mobileIcon.textContent = isOpen ? 'close' : 'menu';
+})();
+(function () {
+  // Scroll Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('active');
     });
-  }
-
-  document.querySelectorAll('#faq-list details').forEach(target => {
-    target.addEventListener('toggle', () => {
-      if (!target.open) return;
-      document.querySelectorAll('#faq-list details').forEach(d => {
-        if (d !== target) d.removeAttribute('open');
-      });
-    });
-  });
-
-  const form = document.getElementById('contactForm');
-  const formError = document.getElementById('formError');
-  const successModal = document.getElementById('successModal');
-  const submitBtn = form && form.querySelector('button[type="submit"]');
-  const defaultBtnText = 'Book a Consultation';
-
-  function openSuccessModal() {
-    successModal.classList.remove('hidden');
-    successModal.classList.add('flex');
-    successModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSuccessModal() {
-    successModal.classList.add('hidden');
-    successModal.classList.remove('flex');
-    successModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (submitBtn) { submitBtn.innerText = defaultBtnText; submitBtn.disabled = false; }
-  }
-
-  successModal.querySelectorAll('[data-modal-close]').forEach(el => el.addEventListener('click', closeSuccessModal));
-
-  if (form) {
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      formError.classList.add('hidden');
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'Sending...';
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error('Unable to send your inquiry. Please try again.');
-        form.reset();
-        openSuccessModal();
-      } catch (err) {
-        formError.textContent = err.message || 'Something went wrong. Please email admin@hoozsolution.com.';
-        formError.classList.remove('hidden');
-        submitBtn.innerText = defaultBtnText;
-        submitBtn.disabled = false;
-      }
-    });
-  }
-
-  navigate(getRoute(), false);
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal-element').forEach(el => observer.observe(el));
 })();
 </script>
-</body>
-</html>
+</body></html>
