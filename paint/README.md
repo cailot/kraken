@@ -1,17 +1,16 @@
 # paint/
 
-Paint-trade demo and client websites for the Kraken project.
+크라켄(KRAKEN) 프로젝트의 페인트 업체 데모 및 클라이언트 웹사이트입니다.
 
-## Structure
+## 구조
 
-One folder per website, named with the business slug. Each site keeps its
-images, video, css and js in its own `assets/` folder:
+웹사이트마다 업체 슬러그로 폴더를 하나씩 두고, 각 사이트의 이미지·동영상·css·js는 그 사이트 전용 `assets/` 폴더에 보관합니다.
 
 ```
 paint/
-  fresh-coat-painting/     <- first demo (sample business)
+  fresh-coat-painting/     <- 첫 번째 데모 (샘플 업체)
     index.html
-  <business-slug>/
+  <업체-슬러그>/
     index.html
     assets/
       hero.jpg
@@ -20,19 +19,11 @@ paint/
       video.mp4
 ```
 
-## Rules
+## 규칙
 
-- Each site is self-contained: its own `index.html` and `assets/`.
-  No shared files between sites, so a site folder can be copied out to a
-  client's hosting as-is.
-- Keep media as separate files in `assets/`, not inlined into the HTML:
-  monthly photo swaps then replace one file, video stays possible, and
-  browsers can cache the media.
-  - Exception: `fresh-coat-painting/` is a single self-contained
-    `index.html` with images inlined, because it was uploaded through a
-    text-only GitHub connector. New sites follow the `assets/` standard.
-- Sample/demo details (phone, prices, reviews) must be clearly sample data
-  until replaced with a real client's details.
-- Keep the Kraken package banner out of the customer-facing view; it is only
-  for showing prospects the offer.
-- `.gitkeep` can be deleted once the first real site lands.
+- 각 사이트는 자기 `index.html`과 `assets/`만으로 완결됩니다. 사이트끼리 공유하는 파일이 없어야 폴더째 클라이언트 호스팅으로 그대로 복사해 갈 수 있습니다.
+- 미디어는 HTML에 박아 넣지 말고 `assets/`에 별도 파일로 둡니다. 그래야 월 1회 사진 교체 때 파일 하나만 바꾸면 되고, 동영상도 넣을 수 있고, 브라우저 캐시도 쓸 수 있습니다.
+  - 예외: `fresh-coat-painting/`은 텍스트 전용 GitHub 연결 도구로 올린 탓에 이미지를 내장한 단일 `index.html`입니다. 새 사이트는 `assets/` 표준을 따릅니다.
+- 샘플/데모 정보(전화번호, 가격, 후기)는 실제 클라이언트 정보로 교체하기 전까지 샘플 데이터임이 분명해야 합니다.
+- 크라켄 패키지 배너는 고객에게 보이는 화면에서 빼야 합니다. 배너는 영업 대상에게 제안 내용을 보여줄 때만 씁니다.
+- 첫 실제 사이트가 들어가면 `.gitkeep`은 지워도 됩니다.
