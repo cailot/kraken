@@ -126,6 +126,9 @@ figure.job figcaption span{display:block;font-size:.92rem;color:#d7e5ea}
 .review p{margin:12px 0 16px}
 .review footer{color:var(--muted);font-size:.94rem}
 .review footer b{color:var(--ink)}
+.review .src{display:block;margin-top:6px;font-size:.86rem}
+.review .src a{color:var(--navy);font-weight:600}
+.reviews-note{margin-top:22px;color:var(--muted);font-size:.92rem;text-align:center}
 
 /* areas */
 .areas{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;padding:0;list-style:none}
@@ -312,25 +315,26 @@ footer.site b{color:#fff}
   <!-- REVIEWS -->
   <section class="reviews" id="reviews">
     <div class="wrap">
-      <p class="eyebrow">Google reviews</p>
+      <p class="eyebrow">Google &amp; hipages reviews</p>
       <h2>Neighbours who’d hire us again</h2>
       <div class="review-grid">
         <article class="review">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <p>“Dave repainted our whole weatherboard and it looks brand new. Quote was fair, he started when he said he would, and the clean-up was immaculate.”</p>
-          <footer><b>Sarah M.</b> · Northcote</footer>
+          <footer><b>Sarah M.</b> · Northcote<span class="src">Google · 2 weeks ago · <a href="#" aria-label="Read the original Google review (sample link)">Read original review ↗</a></span></footer>
         </article>
         <article class="review">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <p>“Our rental was refreshed between tenants in three days. Photos looked great and it leased the first weekend. Exactly what we needed.”</p>
-          <footer><b>Tom &amp; Priya</b> · Preston</footer>
+          <footer><b>Tom &amp; Priya</b> · Preston<span class="src">hipages · 1 month ago · <a href="#" aria-label="Read the original hipages review (sample link)">Read original review ↗</a></span></footer>
         </article>
         <article class="review">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <p>“Straight lines, no drips, and he helped us pick colours we actually love living with. Already booked him for the exterior next spring.”</p>
-          <footer><b>Jenny K.</b> · Brunswick</footer>
+          <footer><b>Jenny K.</b> · Brunswick<span class="src">Google · 2 months ago · <a href="#" aria-label="Read the original Google review (sample link)">Read original review ↗</a></span></footer>
         </article>
       </div>
+      <p class="reviews-note">Sample layout — on a real site, each review shows its source, date and a link to the original on Google or hipages. New reviews are checked and added every week.</p>
     </div>
   </section>
 
