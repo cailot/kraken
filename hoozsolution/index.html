@@ -63,7 +63,7 @@
   .reveal-on .reveal.is-visible{opacity:1;transform:none;}
   .reveal-on .d1{transition-delay:.08s}.reveal-on .d2{transition-delay:.16s}.reveal-on .d3{transition-delay:.24s}.reveal-on .d4{transition-delay:.32s}
   .card-lift{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
-  .card-lift:hover{transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(0,32,70,.35);border-color:rgba(254,183,26,.7);}
+  .card-lift:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 22px 40px -18px rgba(0,32,70,.35);border-color:rgba(254,183,26,.7);}
   /* Device mock-ups (pure CSS) */
   .phone{width:230px;height:470px;border-radius:42px;background:#0f1a2b;padding:11px;box-shadow:0 34px 60px -18px rgba(0,32,70,.55),inset 0 0 0 2px #2e476f;position:relative;}
   .phone-screen{width:100%;height:100%;border-radius:32px;overflow:hidden;position:relative;background:#f8f9fa;}
@@ -117,6 +117,7 @@
 <div id="page-home" class="page-view flex-1">
 
   <section class="home-hero">
+    <canvas class="dyn-hero-canvas" aria-hidden="true"></canvas>
     <div class="home-hero-inner">
       <div class="home-copy">
         <p class="brand-kicker"><span class="status-dot" aria-hidden="true"></span> Melbourne, Australia</p>
@@ -148,8 +149,7 @@
                 <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">groups</span>Customers</span>
                 <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">event</span>Bookings</span>
               </div>
-              <div class="hero-browser-main min-w-0 flex-1 space-y-3">
-                <p class="font-display-lg text-sm font-bold text-primary">Today's classes</p>
+              <div class="hero-browsern min-w-0 flex-1 space-y-3">
                 <div class="grid grid-cols-3 gap-1.5">
                   <div class="rounded-lg bg-primary-fixed p-2 text-secondary"><span class="material-symbols-outlined text-[17px]">school</span><span class="block h-1.5 w-3/4 rounded bg-current opacity-35"></span></div>
                   <div class="rounded-lg bg-secondary-fixed p-2 text-on-secondary-fixed-variant"><span class="material-symbols-outlined text-[17px]">event_available</span><span class="block h-1.5 w-2/3 rounded bg-current opacity-35"></span></div>
@@ -206,8 +206,9 @@
   <section class="capabilities" aria-label="What we build">
     <ul class="capability-inner">
       <li class="accent-blue"><span>01</span> Custom systems</li>
-      <li class="accent-yellow"><span>02</span> Websites</li>
-      <li class="accent-red"><span>03</span> Mobile apps</li>
+      <li class="accent-red"><span>02</span> Mobile apps</li>
+      <li class="accent-yellow"><span>03</span> Websites</li>
+      <li class="accent-green"><span>04</span> Hosting &amp; care</li>
     </ul>
   </section>
 
@@ -224,8 +225,8 @@
           <div class="blob w-56 h-56 bg-surface-tint -right-16 -top-16 opacity-60"></div>
           <span class="service-badge relative self-start mb-5 px-3 py-1 rounded-full font-label-md text-[11px] uppercase tracking-wider">Our speciality</span>
           <div class="service-icon relative w-16 h-16 rounded-2xl flex items-center justify-center mb-6"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span></div>
-          <h3 class="relative font-headline-sm text-headline-sm mb-3">Business systems that fit how you work</h3>
-          <p class="relative text-on-primary/80 mb-6">Web-based systems built around the way you work, and accessible from any device. We can also rebuild an older system to modern standards, tuned for maximum efficiency. JAC Manager, the system we built for The James An College, is one example.</p>
+          <h3 class="relative font-headline-sm text-headline-sm mb-3">Custom business systems</h3>
+          <p class="relative text-on-primary/80 mb-6">Web-based systems built around the way you work, and accessible from any device. JAC Manager, the system we built for The James An College, is one example.</p>
           <ul class="relative space-y-2 text-sm text-on-primary/90 mb-8 flex-grow">
             <li class="flex gap-2"><span class="material-symbols-outlined text-secondary-container text-[20px]">check</span>Student and class management for tuition schools and colleges</li>
             <li class="flex gap-2"><span class="material-symbols-outlined text-secondary-container text-[20px]">check</span>Customer management (CRM)</li>
@@ -233,21 +234,9 @@
           </ul>
           <a href="#services" data-nav="services" class="relative inline-flex items-center gap-1 font-label-md text-secondary-fixed hover:gap-3 transition-all">Explore business systems <span class="material-symbols-outlined">arrow_forward</span></a>
         </div>
-        <div class="reveal d2 card-lift service-card accent-yellow bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col">
-          <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6"><span class="material-symbols-outlined" aria-hidden="true">language</span></div>
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Websites that turn look-ups into calls</h3>
-          <p class="text-on-surface-variant mb-6">For local small business, most work comes from word of mouth and hipages. A simple website turns those look-ups into calls &mdash; your services, your best before/after photos and your latest reviews, all in one place customers can check in 30 seconds.</p>
-          <ul class="space-y-2 text-sm text-on-surface-variant mb-8 flex-grow">
-            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>Built for tradies &mdash; tap-to-call, quote request by text, service area and guide prices up front</li>
-            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>Your Google and hipages reviews kept fresh on your site &mdash; no logins or account access needed</li>
-            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>One small monthly fee covers hosting and a monthly update &mdash; no big upfront bill</li>
-            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>Your domain stays yours, registered in your name</li>
-          </ul>
-          <a href="#services" data-nav="services" class="inline-flex items-center gap-1 font-label-md text-primary hover:gap-3 transition-all">See how it works <span class="material-symbols-outlined">arrow_forward</span></a>
-        </div>
-        <div class="reveal d3 card-lift service-card accent-red bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col">
+        <div class="reveal d2 card-lift service-card accent-red bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col">
           <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6"><span class="material-symbols-outlined" aria-hidden="true">phone_iphone</span></div>
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Mobile apps your customers will love</h3>
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Mobile app development</h3>
           <p class="text-on-surface-variant mb-6">iPhone and Apple Watch apps, plus Android, taken from idea to the App Store. We design it, build it, submit it and keep it updated.</p>
           <ul class="space-y-2 text-sm text-on-surface-variant mb-8 flex-grow">
             <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>iPhone and iPad apps</li>
@@ -256,6 +245,25 @@
             <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>App Store submission and updates</li>
           </ul>
           <a href="#contact" data-nav="contact" class="inline-flex items-center gap-1 font-label-md text-primary hover:gap-3 transition-all">Talk about your app idea <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+        <div class="reveal d3 card-lift service-card accent-yellow bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col">
+          <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6"><span class="material-symbols-outlined" aria-hidden="true">language</span></div>
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Websites for small shops</h3>
+          <p class="text-on-surface-variant mb-6">Custom-designed, mobile-friendly websites and online stores that make it easy for locals to find you, trust you and get in touch.</p>
+          <ul class="space-y-2 text-sm text-on-surface-variant mb-8 flex-grow">
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>Custom design, no generic templates</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>Online stores and booking forms</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">check</span>Search-friendly set-up</li>
+          </ul>
+          <a href="#services" data-nav="services" class="inline-flex items-center gap-1 font-label-md text-primary hover:gap-3 transition-all">See website options <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+        <div class="reveal d4 card-lift service-card accent-green lg:col-span-3 bg-white p-6 md:p-8 rounded-2xl border border-outline-variant/30 flex flex-col md:flex-row md:items-center gap-6">
+          <div class="service-icon w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">cloud_done</span></div>
+          <div class="flex-1">
+            <h3 class="font-headline-sm text-[20px] text-primary mb-1">Hosting &amp; care for all of it</h3>
+            <p class="text-on-surface-variant text-sm">Hosting, domain and email set-up, security updates, backups and changes when you need them, for your system, your app and your website.</p>
+          </div>
+          <a href="#contact" data-nav="contact" class="shrink-0 inline-flex items-center gap-1 font-label-md text-primary hover:gap-3 transition-all">Ask about care plans <span class="material-symbols-outlined">arrow_forward</span></a>
         </div>
       </div>
     </div>
@@ -363,9 +371,9 @@
             <span class="material-symbols-outlined text-on-secondary-fixed-variant group-hover:scale-110 transition-transform" style="font-size:72px;">sensors</span>
           </div>
           <div class="p-6">
-            <span class="inline-block mb-3 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-[11px] font-label-md">Now on the App Store</span>
+            <span class="inline-block mb-3 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-[11px] font-label-md">Available on the App Store</span>
             <h3 class="font-headline-sm text-headline-sm text-primary mb-2">PupGuard</h3>
-            <p class="text-on-surface-variant text-sm">Our own motion alarm app for iPhone and Apple Watch, now available on the App Store.</p>
+            <p class="text-on-surface-variant text-sm">Our own anti-theft motion alarm app for iPhone and Apple Watch, available on the App Store.</p>
           </div>
         </div>
         <div class="reveal d3 card-lift group bg-white rounded-2xl border border-outline-variant/30 overflow-hidden">
@@ -470,17 +478,19 @@
 <!-- SERVICES -->
 <div id="page-services" class="page-view hidden flex-1">
   <section class="page-hero relative overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap text-center">
+    <canvas class="dyn-hero-canvas" aria-hidden="true"></canvas>
     <div class="absolute inset-0 dot-grid opacity-50 pointer-events-none"></div>
     <div class="blob w-[360px] h-[360px] bg-primary-fixed -top-20 -left-20"></div>
     <div class="blob blob-2 w-[320px] h-[320px] bg-secondary-fixed -top-10 right-[-80px]"></div>
     <div class="relative max-w-container-max mx-auto">
       <div class="reveal inline-block px-4 py-1.5 mb-6 rounded-full bg-white/80 border border-secondary-container/60 text-secondary font-label-md text-caption uppercase tracking-wider">Services</div>
-      <h1 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Business systems, <span class="text-gradient">websites</span> and apps</h1>
+      <h1 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Business systems, apps and <span class="text-gradient">websites</span></h1>
       <p class="reveal d2 font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Fixed-price quotes for custom systems and apps, tailored quotes for websites, and a team that sticks around after launch.</p>
       <nav class="reveal d3 mt-10 flex flex-wrap justify-center gap-3" aria-label="Service categories">
-        <a href="#business-systems" class="service-chip accent-blue"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Custom Business Systems</a>
-        <a href="#website-packages" class="service-chip accent-yellow"><span class="material-symbols-outlined" aria-hidden="true">language</span>Websites for Local Small Business</a>
-        <a href="#app-development" class="service-chip accent-red"><span class="material-symbols-outlined" aria-hidden="true">phone_iphone</span>Mobile Apps Built for Your Customers</a>
+        <a href="#business-systems" class="service-chip accent-blue"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Business systems</a>
+        <a href="#app-development" class="service-chip accent-red"><span class="material-symbols-outlined" aria-hidden="true">phone_iphone</span>Mobile apps</a>
+        <a href="#website-packages" class="service-chip accent-yellow"><span class="material-symbols-outlined" aria-hidden="true">language</span>Websites</a>
+        <a href="#hosting-care" class="service-chip accent-green"><span class="material-symbols-outlined" aria-hidden="true">cloud_done</span>Hosting &amp; care</a>
       </nav>
     </div>
   </section>
@@ -489,9 +499,9 @@
     <div class="absolute inset-0 dot-grid opacity-40 pointer-events-none"></div>
     <div class="relative max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
       <div class="lg:col-span-3 space-y-6">
-        <span class="reveal inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-caption uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">dashboard</span>Custom Business Systems</span>
-        <h2 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Business systems that fit how you work</h2>
-        <p class="reveal d2 font-body-lg text-body-lg text-on-surface-variant">Spreadsheets, paper forms and off-the-shelf software that never quite fits? We build web-based systems shaped to your business, which you and your staff can use from any device. Already have an older system? We can rebuild it to modern standards and tune it for maximum efficiency &mdash; same business, taken to the next level. JAC Manager, the system we built and maintain for The James An College, is one example.</p>
+        <span class="reveal inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-caption uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">dashboard</span>Custom business systems</span>
+        <h2 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg text-primary">A system built around how you work</h2>
+        <p class="reveal d2 font-body-lg text-body-lg text-on-surface-variant">Spreadsheets, paper forms and off-the-shelf software that never quite fits? We build web-based systems shaped to your business, which you and your staff can use from any device. JAC Manager, the system we built and maintain for The James An College, is one example.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <div class="reveal d1 flex gap-3"><span class="material-symbols-outlined text-secondary">school</span><div><p class="font-label-md text-body-md text-primary">Student &amp; class management</p><p class="text-sm text-on-surface-variant">Enrolments, classes and records for tuition schools and colleges.</p></div></div>
           <div class="reveal d2 flex gap-3"><span class="material-symbols-outlined text-secondary">groups</span><div><p class="font-label-md text-body-md text-primary">Customer management (CRM)</p><p class="text-sm text-on-surface-variant">Keep customer details, history and follow-ups in one place.</p></div></div>
@@ -507,29 +517,57 @@
         <ul class="relative space-y-3 mb-8 text-sm text-on-primary/90">
           <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>Built to fit your existing processes</li>
           <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>Works on computers, tablets and phones</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>One solution for everything — hosting, maintenance and improvements after launch</li>
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>Hosting, maintenance and improvements after launch</li>
         </ul>
         <a href="#contact" data-nav="contact" class="relative block text-center w-full py-4 rounded-lg bg-secondary-container text-on-secondary-container font-bold font-label-md hover:brightness-110 transition-all">Get a System Quote</a>
       </div>
     </div>
   </section>
 
-  <section id="website-packages" class="scroll-mt-28 px-margin-mobile md:px-margin-desktop py-section-gap">
-    <div class="relative max-w-container-max mx-auto">
-    <div class="mb-14 space-y-6 reveal">
-      <span class="reveal inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-caption uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">language</span>Websites for Local Small Business</span>
-      <h2 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Websites that turn look-ups into calls</h2>
-      <p class="reveal d2 font-body-lg text-body-lg text-on-surface-variant max-w-2xl">For local small business, most work comes from word of mouth and hipages. A simple website turns those look-ups into calls &mdash; your services, your best before/after photos, and your latest Google and hipages reviews, all in one place customers can check in 30 seconds.</p>
+  <section id="app-development" class="scroll-mt-28 relative overflow-hidden bg-primary text-on-primary py-section-gap px-margin-mobile md:px-margin-desktop">
+    <div class="absolute inset-0 dot-grid-light pointer-events-none"></div>
+    <div class="blob w-[420px] h-[420px] bg-surface-tint -right-32 -top-32 opacity-50"></div>
+    <div class="relative max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+      <div class="lg:col-span-3 space-y-6">
+        <span class="reveal inline-flex items-center gap-2 px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-caption uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">phone_iphone</span>Mobile app development</span>
+        <h2 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg">Your app, from idea to the App Store</h2>
+        <p class="reveal d2 font-body-lg text-body-lg text-on-primary/80">We specialise in iPhone and Apple Watch apps, and build for Android too. Every app is scoped with you first, then quoted at a fixed price.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="reveal d1 flex gap-3"><span class="material-symbols-outlined text-secondary-container">phone_iphone</span><div><p class="font-label-md text-body-md">iPhone &amp; iPad</p><p class="text-sm text-on-primary/70">Native apps that feel at home on Apple devices.</p></div></div>
+          <div class="reveal d2 flex gap-3"><span class="material-symbols-outlined text-secondary-container">watch</span><div><p class="font-label-md text-body-md">Apple Watch</p><p class="text-sm text-on-primary/70">Stand-alone Watch apps or companions to your iPhone app.</p></div></div>
+          <div class="reveal d3 flex gap-3"><span class="material-symbols-outlined text-secondary-container">android</span><div><p class="font-label-md text-body-md">Android</p><p class="text-sm text-on-primary/70">Reach customers on Android phones as well.</p></div></div>
+          <div class="reveal d4 flex gap-3"><span class="material-symbols-outlined text-secondary-container">publish</span><div><p class="font-label-md text-body-md">Launch &amp; updates</p><p class="text-sm text-on-primary/70">App Store submission, review and ongoing updates.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal d2 lg:col-span-2 bg-white text-on-surface rounded-2xl p-8 shadow-2xl border-2 border-secondary-container">
+        <p class="font-label-md text-secondary uppercase tracking-wider text-caption mb-2">App projects</p>
+        <p class="font-headline-sm text-headline-sm text-primary mb-1">Fixed-price quote</p>
+        <p class="text-on-surface-variant text-sm mb-6">Every app is different, so we scope yours in a free consultation and give you a clear price before we start.</p>
+        <ul class="space-y-3 mb-8 text-sm text-on-surface-variant">
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Design you can tap through first</li>
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Build, testing and App Store submission</li>
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Optional care plan for updates</li>
+        </ul>
+        <a href="#contact" data-nav="contact" class="block text-center w-full py-4 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors">Get an App Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="website-packages" class="scroll-mt-28 px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+    <div class="text-center mb-14 space-y-3 reveal">
+      <span class="font-label-md text-secondary uppercase tracking-widest text-caption">Websites</span>
+      <h2 class="font-headline-md text-headline-md text-primary">Websites that bring customers through the door</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">From a simple one-page site to a full online store, every website is quoted to fit your business.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
       <div class="reveal d1 card-lift bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col">
         <div class="w-14 h-14 rounded-xl bg-primary-fixed flex items-center justify-center mb-6"><span class="material-symbols-outlined text-primary" style="font-size:30px;">web</span></div>
-        <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Tradie website</h3>
-        <p class="font-body-md text-on-surface-variant mb-6">Built for tradies, not corporates &mdash; everything a customer needs to choose you and get in touch.</p>
+        <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Landing page</h3>
+        <p class="font-body-md text-on-surface-variant mb-6">A clean, single page that tells customers who you are and how to reach you.</p>
         <ul class="space-y-3 text-on-surface-variant flex-grow">
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Tap-to-call and quote request by text</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Service area and guide prices up front</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Before/after photos that sell the job</li>
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Mobile-friendly design</li>
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Contact and map details</li>
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Secure hosting with SSL</li>
         </ul>
       </div>
       <div class="reveal d2 card-lift bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col">
@@ -553,62 +591,22 @@
         </ul>
       </div>
     </div>
-    <div class="reveal mt-12 bg-surface-container-low border border-outline-variant/30 rounded-2xl p-8">
-      <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Why a website with us</h3>
-      <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-on-surface-variant mb-10">
-        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Your reviews stay fresh &mdash; we check your Google and hipages reviews regularly and update your website with the newest ones. No logins, no verification, no access to your accounts needed.</li>
-        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>One small monthly fee covers hosting and a monthly update &mdash; new photos, changed hours, seasonal offers. No big upfront bill, no lock-in to a platform you don&rsquo;t own.</li>
-        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Your domain stays yours &mdash; registered in your name, always.</li>
-        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Search-friendly, mobile-first set-up, looked after by the same Melbourne team that built it.</li>
-      </ul>
-      <h3 class="font-headline-sm text-headline-sm text-primary mb-6">How it works</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <div><p class="font-label-md text-primary text-body-md mb-1">Step 1 &mdash; Quick chat</p><p class="text-on-surface-variant text-sm">Tell us about your business: services, area, photos you&rsquo;re proud of. 15 minutes is plenty.</p></div>
-        <div><p class="font-label-md text-primary text-body-md mb-1">Step 2 &mdash; We build it</p><p class="text-on-surface-variant text-sm">You get a clean, fast website to approve before it goes live. Nothing is published without your OK.</p></div>
-        <div><p class="font-label-md text-primary text-body-md mb-1">Step 3 &mdash; It keeps working</p><p class="text-on-surface-variant text-sm">We host it, keep your reviews and photos up to date, and make your monthly changes for you. You just answer the calls.</p></div>
-      </div>
+    <div class="reveal text-center mt-12">
+      <a href="#contact" data-nav="contact" class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md hover:-translate-y-0.5 transition-all shadow-lg">Get a Quote <span class="material-symbols-outlined text-[20px]">arrow_forward</span></a>
     </div>
-    <div class="reveal mt-12">
-      <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Hosting &amp; care, included with your website</h3>
-      <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-8">We look after it all after launch &mdash; hosting, domain and email set-up, security updates, backups and changes when you need them.</p>
+  </section>
+
+  <section id="hosting-care" class="scroll-mt-28 px-margin-mobile md:px-margin-desktop py-section-gap bg-surface-container-low border-b border-outline-variant/30">
+    <div class="max-w-container-max mx-auto">
+      <div class="text-center mb-12 space-y-3 reveal">
+        <span class="font-label-md text-secondary uppercase tracking-widest text-caption">Hosting &amp; care</span>
+        <h2 class="font-headline-md text-headline-md text-primary">We look after it all after launch</h2>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
         <div class="reveal d1 card-lift bg-white p-6 rounded-2xl border border-outline-variant/30"><span class="material-symbols-outlined text-primary mb-3" style="font-size:32px;">dns</span><p class="font-label-md text-primary text-body-md mb-1">Hosting</p><p class="text-sm text-on-surface-variant">Fast, secure hosting with SSL included.</p></div>
         <div class="reveal d2 card-lift bg-white p-6 rounded-2xl border border-outline-variant/30"><span class="material-symbols-outlined text-primary mb-3" style="font-size:32px;">alternate_email</span><p class="font-label-md text-primary text-body-md mb-1">Domain &amp; email</p><p class="text-sm text-on-surface-variant">We set up your domain and business email.</p></div>
         <div class="reveal d3 card-lift bg-white p-6 rounded-2xl border border-outline-variant/30"><span class="material-symbols-outlined text-primary mb-3" style="font-size:32px;">shield</span><p class="font-label-md text-primary text-body-md mb-1">Security &amp; backups</p><p class="text-sm text-on-surface-variant">Regular updates and backups to keep things safe.</p></div>
         <div class="reveal d4 card-lift bg-white p-6 rounded-2xl border border-outline-variant/30"><span class="material-symbols-outlined text-primary mb-3" style="font-size:32px;">edit_note</span><p class="font-label-md text-primary text-body-md mb-1">Changes &amp; support</p><p class="text-sm text-on-surface-variant">Content updates and help when you need it.</p></div>
-      </div>
-    </div>
-    <div class="reveal text-center mt-12">
-      <a href="#contact" data-nav="contact" class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md hover:-translate-y-0.5 transition-all shadow-lg">Get a Quote <span class="material-symbols-outlined text-[20px]">arrow_forward</span></a>
-    </div>
-    </div>
-  </section>
-
-  <section id="app-development" class="scroll-mt-28 relative overflow-hidden bg-primary text-on-primary py-section-gap px-margin-mobile md:px-margin-desktop">
-    <div class="absolute inset-0 dot-grid-light pointer-events-none"></div>
-    <div class="blob w-[420px] h-[420px] bg-surface-tint -right-32 -top-32 opacity-50"></div>
-    <div class="relative max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-      <div class="lg:col-span-3 space-y-6">
-        <span class="reveal inline-flex items-center gap-2 px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-caption uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">phone_iphone</span>Mobile Apps Built for Your Customers</span>
-        <h2 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg">Mobile apps your customers will love</h2>
-        <p class="reveal d2 font-body-lg text-body-lg text-on-primary/80">We specialise in iPhone and Apple Watch apps, and build for Android too. Every app is scoped with you first, then quoted at a fixed price.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div class="reveal d1 flex gap-3"><span class="material-symbols-outlined text-secondary-container">phone_iphone</span><div><p class="font-label-md text-body-md">iPhone &amp; iPad</p><p class="text-sm text-on-primary/70">Native apps that feel at home on Apple devices.</p></div></div>
-          <div class="reveal d2 flex gap-3"><span class="material-symbols-outlined text-secondary-container">watch</span><div><p class="font-label-md text-body-md">Apple Watch</p><p class="text-sm text-on-primary/70">Stand-alone Watch apps or companions to your iPhone app.</p></div></div>
-          <div class="reveal d3 flex gap-3"><span class="material-symbols-outlined text-secondary-container">android</span><div><p class="font-label-md text-body-md">Android</p><p class="text-sm text-on-primary/70">Reach customers on Android phones as well.</p></div></div>
-          <div class="reveal d4 flex gap-3"><span class="material-symbols-outlined text-secondary-container">publish</span><div><p class="font-label-md text-body-md">Launch &amp; updates</p><p class="text-sm text-on-primary/70">App Store submission, review and ongoing updates.</p></div></div>
-        </div>
-      </div>
-      <div class="reveal d2 lg:col-span-2 bg-white text-on-surface rounded-2xl p-8 shadow-2xl border-2 border-secondary-container">
-        <p class="font-label-md text-secondary uppercase tracking-wider text-caption mb-2">App projects</p>
-        <p class="font-headline-sm text-headline-sm text-primary mb-1">Fixed-price quote</p>
-        <p class="text-on-surface-variant text-sm mb-6">Every app is different, so we scope yours in a free consultation and give you a clear price before we start.</p>
-        <ul class="space-y-3 mb-8 text-sm text-on-surface-variant">
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Design you can tap through first</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Build, testing and App Store submission</li>
-          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>Optional care plan for updates</li>
-        </ul>
-        <a href="#contact" data-nav="contact" class="block text-center w-full py-4 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors">Get an App Quote</a>
       </div>
     </div>
   </section>
@@ -654,6 +652,7 @@
 <!-- PORTFOLIO -->
 <div id="page-portfolio" class="page-view hidden flex-1">
   <section class="page-hero work-hero relative overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap text-center">
+    <canvas class="dyn-hero-canvas" aria-hidden="true"></canvas>
     <div class="absolute inset-0 dot-grid opacity-50 pointer-events-none"></div>
     <div class="blob w-[340px] h-[340px] bg-secondary-fixed -top-16 -left-16"></div>
     <div class="blob blob-2 w-[320px] h-[320px] bg-primary-fixed -top-10 right-[-60px]"></div>
@@ -687,9 +686,9 @@
           <span class="material-symbols-outlined text-[#5f4100] group-hover:scale-110 transition-transform duration-500" style="font-size:72px;">sensors</span>
         </div>
         <div class="p-6 sm:w-3/5">
-          <span class="inline-block mb-3 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-[11px] font-label-md">Now on the App Store</span>
+          <span class="inline-block mb-3 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-[11px] font-label-md">Available on the App Store</span>
           <h3 class="font-headline-sm text-headline-sm text-primary mb-2">PupGuard</h3>
-          <p class="text-on-surface-variant text-sm">Our own motion alarm app for iPhone and Apple Watch, now available on the App Store.</p>
+          <p class="text-on-surface-variant text-sm">Our own anti-theft motion alarm app for iPhone and Apple Watch, available on the App Store.</p>
           <div class="mt-4 flex flex-wrap gap-2"><span class="px-3 py-1 bg-surface-container text-on-surface-variant text-caption rounded-full font-label-md">iPhone</span><span class="px-3 py-1 bg-surface-container text-on-surface-variant text-caption rounded-full font-label-md">Apple Watch</span></div>
         </div>
       </div>
@@ -758,15 +757,23 @@
 
 <!-- CONTACT -->
 <div id="page-contact" class="page-view contact-page hidden flex-1 pb-section-gap relative overflow-hidden">
-  <div class="absolute inset-0 dot-grid opacity-40 pointer-events-none"></div>
-  <div class="blob w-[380px] h-[380px] bg-primary-fixed top-10 -right-24"></div>
-  <div class="blob blob-2 w-[300px] h-[300px] bg-secondary-fixed bottom-0 -left-24"></div>
-  <div class="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-    <div class="contact-intro mb-16">
+  <section class="page-hero contact-hero relative overflow-hidden">
+    <canvas class="dyn-hero-canvas" aria-hidden="true"></canvas>
+    <div class="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="contact-intro">
       <span class="reveal font-label-md text-secondary tracking-widest uppercase mb-4 block">Ready to Begin?</span>
       <h1 class="reveal d1 font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Let's Build Something Together</h1>
       <p class="reveal d2 font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Whether you need a custom business system, an iPhone or Android app, a new website, or someone to look after what you already have, we'd love to hear about it.</p>
+      <ul class="reveal d3 contact-chips" aria-label="What to expect">
+        <li><span class="material-symbols-outlined" aria-hidden="true">request_quote</span>Fixed-price written quotes</li>
+        <li><span class="material-symbols-outlined" aria-hidden="true">location_on</span>Melbourne-based team</li>
+        <li><span class="material-symbols-outlined" aria-hidden="true">cloud_done</span>Hosting &amp; care after launch</li>
+        <li><span class="material-symbols-outlined" aria-hidden="true">handshake</span>No obligation to proceed</li>
+      </ul>
     </div>
+    </div>
+  </section>
+  <div class="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop contact-body">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
       <div class="lg:col-span-5 space-y-12">
         <section class="reveal">
@@ -787,11 +794,22 @@
             </div>
           </div>
         </section>
+        <section class="reveal d2 contact-why">
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-5">Why Businesses Choose Us</h3>
+          <ul class="contact-checks">
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>You deal directly with the people building your project</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Clear, fixed pricing agreed before work starts</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>One team for your system, your app and your website</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Local Melbourne support, in plain English</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Hosting, security updates and care after launch</li>
+          </ul>
+        </section>
       </div>
       <div class="lg:col-span-7">
         <div class="contact-panel reveal d1 bg-surface-container-lowest p-5 sm:p-8 lg:p-10 rounded-2xl border border-outline-variant/30 relative overflow-hidden">
           <div class="brand-stripe" aria-hidden="true"></div>
-          <h3 class="font-headline-sm text-headline-sm text-primary mb-8">Tell Us About Your Project</h3>
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Tell Us About Your Project</h3>
+          <p class="font-body-md text-on-surface-variant mb-8">Share a few details and we'll get back to you shortly to arrange a free, no-obligation consultation. The more you can tell us about your business and your goals, the more useful our first conversation will be.</p>
           <form action="https://formsubmit.co/ajax/enquiry@hoozsolution.com" class="space-y-6" id="contactForm" method="POST">
             <input name="_subject" type="hidden" value="New enquiry from hoozsolution.com">
             <input name="_template" type="hidden" value="table">
@@ -804,19 +822,32 @@
               <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="email">Email</label><input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="email" name="email" placeholder="you@business.com" required type="email"></div>
               <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="website">Website (Optional)</label><input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="website" name="website" placeholder="https://example.com.au" type="url"></div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="phone">Phone (Optional)</label><input autocomplete="tel" class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="phone" name="phone" placeholder="04xx xxx xxx" type="tel"></div>
+              <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="timeframe">Preferred Timeframe</label>
+                <select class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="timeframe" name="timeframe">
+                  <option>As soon as possible</option>
+                  <option>Within 1–3 months</option>
+                  <option>Within 3–6 months</option>
+                  <option>Just exploring for now</option>
+                </select>
+              </div>
+            </div>
             <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="service">What do you need?</label>
               <select class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none" id="service" name="service">
                 <option>A custom business system</option>
                 <option>A mobile app (iPhone, Apple Watch or Android)</option>
                 <option>A new website</option>
                 <option>A combination of these</option>
-                <option>Hosting and care for an existing website</option>
+                <option>Hosting and care for an existing system, app or site</option>
                 <option>Something else</option>
               </select>
             </div>
-            <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="message">Your Message</label><textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none resize-none" id="message" name="message" placeholder="Tell us about your project..." required rows="5"></textarea></div>
+            <div class="space-y-2"><label class="font-label-md text-on-surface-variant" for="message">Your Message</label><textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface outline-none resize-none" id="message" name="message" placeholder="Tell us about your business, what you'd like to build or improve, and anything that isn't working well today..." required rows="6"></textarea></div>
+            <p class="text-sm text-on-surface-variant">Helpful things to mention: what your business does, who will use the system, app or website, and any deadlines you are working to.</p>
             <p class="hidden text-sm text-red-600" id="formError" role="alert"></p>
             <button class="brand-button brand-button--primary w-full md:w-auto" type="submit">Book a Consultation</button>
+            <p class="contact-privacy"><span class="material-symbols-outlined" aria-hidden="true">lock</span>Your details are only used to respond to your enquiry. No spam, no obligation.</p>
           </form>
         </div>
       </div>
@@ -999,7 +1030,7 @@
   if (y) y.textContent = new Date().getFullYear();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // In-page anchor links on the Services page (not routes)
-  document.querySelectorAll('a[href="#business-systems"],a[href="#website-packages"],a[href="#app-development"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#business-systems"],a[href="#website-packages"],a[href="#app-development"],a[href="#hosting-care"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var t = document.getElementById(a.getAttribute('href').slice(1));
@@ -1016,6 +1047,351 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.documentElement.classList.add('reveal-on');
   els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+/* Dynamic effects layer (2026-12-28): motion only, structure unchanged.
+   Respects prefers-reduced-motion; pointer effects need a fine pointer. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.documentElement.classList.add('dyn-on');
+
+  /* Scroll progress + nav shadow */
+  var bar = document.createElement('div');
+  bar.className = 'dyn-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var nav = document.querySelector('.site-nav');
+
+  /* Parallax targets (independent `translate`, keeps CSS animations) */
+  var blobs = Array.prototype.slice.call(document.querySelectorAll('.blob'));
+  var heroCopy = document.querySelector('.home-copy');
+  var heroDevices = document.querySelector('.hero-devices');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      bar.style.transform = 'scaleX(' + p + ')';
+      if (nav) nav.classList.toggle('dyn-scrolled', window.scrollY > 24);
+      var vh = window.innerHeight;
+      blobs.forEach(function (b, i) {
+        var r = b.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        var off = (r.top + r.height / 2 - vh / 2) / vh;
+        b.style.translate = '0 ' + (off * (i % 2 ? 46 : -46)).toFixed(1) + 'px';
+      });
+      if (window.scrollY < vh) {
+        var y = window.scrollY;
+        if (heroCopy) heroCopy.style.translate = '0 ' + (y * 0.12).toFixed(1) + 'px';
+        if (heroDevices) heroDevices.style.translate = '0 ' + (y * -0.06).toFixed(1) + 'px';
+      }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  /* Page-route transition */
+  window.addEventListener('hashchange', function () {
+    var visible = document.querySelector('.page-view:not(.hidden)');
+    if (!visible) return;
+    visible.classList.remove('dyn-page-in');
+    void visible.offsetWidth;
+    visible.classList.add('dyn-page-in');
+    onScroll();
+  });
+
+  if (!finePointer) return;
+
+  /* Hero 3D tilt + layered depth */
+  var hero = document.querySelector('.home-hero');
+  var stage = document.querySelector('.hero-device-stage');
+  var layers = [
+    { el: document.querySelector('.hero-browser'), depth: 10 },
+    { el: document.querySelector('.hero-phone'), depth: 22 },
+    { el: document.querySelector('.hero-watch'), depth: 30 },
+    { el: document.querySelector('.hero-device-label'), depth: 16 }
+  ].filter(function (l) { return l.el; });
+  if (hero && stage) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width - 0.5;
+      var ny = (e.clientY - r.top) / r.height - 0.5;
+      stage.style.setProperty('--dyn-ry', (nx * 9).toFixed(2) + 'deg');
+      stage.style.setProperty('--dyn-rx', (ny * -7).toFixed(2) + 'deg');
+      layers.forEach(function (l) {
+        l.el.style.translate = (nx * l.depth).toFixed(1) + 'px ' + (ny * l.depth).toFixed(1) + 'px';
+      });
+    });
+    hero.addEventListener('pointerleave', function () {
+      stage.style.setProperty('--dyn-ry', '0deg');
+      stage.style.setProperty('--dyn-rx', '0deg');
+      layers.forEach(function (l) { l.el.style.translate = '0 0'; });
+    });
+  }
+
+  /* Card spotlight + tilt */
+  document.querySelectorAll('.card-lift').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--dyn-mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--dyn-my', (py * 100).toFixed(1) + '%');
+      card.classList.add('dyn-tilting');
+      card.style.transform =
+        'perspective(900px) rotateX(' + ((0.5 - py) * 5).toFixed(2) + 'deg)' +
+        ' rotateY(' + ((px - 0.5) * 6).toFixed(2) + 'deg) translateY(-8px) scale(1.01)';
+    });
+    card.addEventListener('pointerleave', function () {
+      card.classList.remove('dyn-tilting');
+      card.style.transform = '';
+    });
+  });
+
+  /* Magnetic primary buttons */
+  document.querySelectorAll('.brand-button--primary').forEach(function (btn) {
+    btn.addEventListener('pointermove', function (e) {
+      var r = btn.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      btn.style.translate = (dx * 7).toFixed(1) + 'px ' + (dy * 5).toFixed(1) + 'px';
+    });
+    btn.addEventListener('pointerleave', function () { btn.style.translate = '0 0'; });
+  });
+})();
+
+/* Hero particle network — pauses off-screen, reacts to the pointer. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  document.querySelectorAll('.dyn-hero-canvas').forEach(function (canvas) {
+  if (!canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var COLORS = ['0,103,237', '237,25,38', '245,166,0', '39,169,54'];
+  var W = 0, H = 0, pts = [], mouse = { x: -9999, y: -9999 }, running = true, raf = 0;
+
+  function resize() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(55, Math.min(200, Math.round(W * H / 9000)));
+    pts = [];
+    for (var i = 0; i < count; i++) {
+      pts.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7,
+        r: 1.8 + Math.random() * 3,
+        c: COLORS[i % COLORS.length]
+      });
+    }
+  }
+  function step() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    var LINK = 155;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var mdx = p.x - mouse.x, mdy = p.y - mouse.y;
+      var md = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (md < 150 && md > 0.1) {
+        p.vx += (mdx / md) * 0.035;
+        p.vy += (mdy / md) * 0.035;
+      }
+      p.vx *= 0.985; p.vy *= 0.985;
+      if (Math.abs(p.vx) < 0.12) p.vx += (Math.random() - 0.5) * 0.02;
+      if (Math.abs(p.vy) < 0.12) p.vy += (Math.random() - 0.5) * 0.02;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j];
+        var dx = p.x - q.x, dy = p.y - q.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < LINK * LINK) {
+          ctx.strokeStyle = 'rgba(0,103,237,' + (0.3 * (1 - Math.sqrt(d2) / LINK)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + p.c + ',0.8)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = requestAnimationFrame(step);
+  }
+  function start() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    if (Math.abs(r.width - W) > 2 || Math.abs(r.height - H) > 2) resize();
+    if (!running) { running = true; step(); }
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  resize();
+  step();
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 180);
+  }, { passive: true });
+  canvas.parentElement.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  }, { passive: true });
+  canvas.parentElement.addEventListener('pointerleave', function () {
+    mouse.x = -9999; mouse.y = -9999;
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.isIntersecting ? start() : stop(); });
+    }, { threshold: 0.02 }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', function () {
+    document.hidden ? stop() : start();
+  });
+  });
+})();
+</script>
+<script>
+/* Dynamic effects v2: cursor glow, section markers, scroll-driven card sway. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (finePointer) {
+    var glow = document.createElement('div');
+    glow.className = 'dyn-cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    var gx = -600, gy = -600, tx = gx, ty = gy;
+    window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function follow() {
+      gx += (tx - gx) * 0.08;
+      gy += (ty - gy) * 0.08;
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      requestAnimationFrame(follow);
+    })();
+  }
+
+  /* Mark sections in view so heading underlines sweep in */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) en.target.classList.add('dyn-inview');
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.page-view section').forEach(function (s) { io.observe(s); });
+  }
+
+  /* Cards sway and scale slightly as they travel through the viewport.
+     Uses independent rotate/scale so float + tilt keep working. */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card-lift'));
+  var ticking = false;
+  function sway() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      cards.forEach(function (card) {
+        var r = card.getBoundingClientRect();
+        if (r.bottom < -60 || r.top > vh + 60) return;
+        var off = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5 .. 0.5 */
+        card.style.rotate = '0deg';
+        card.style.scale = (1.004 - Math.min(0.5, Math.abs(off)) * 0.012).toFixed(3);
+      });
+    });
+  }
+  window.addEventListener('scroll', sway, { passive: true });
+  window.addEventListener('resize', sway, { passive: true });
+  sway();
+})();
+</script>
+<script>
+/* Dynamic effects v3: phone & watch hover show in the app spotlight. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var stage = document.querySelector('.app-spotlight .app-devices');
+  if (reduce || !finePointer || !stage) return;
+  var phone = stage.querySelector('.phone');
+  var watchWrap = stage.querySelector('.watch-wrap');
+  var orbits = Array.prototype.slice.call(stage.querySelectorAll(':scope > div.absolute'));
+  orbits.forEach(function (o) { o.classList.add('dyn-orbit'); });
+
+  var COLORS = ['#ffce27', '#4d9fff', '#ff5a66', '#4ade80', '#ffffff'];
+  var lastSpark = 0;
+  function spark(x, y) {
+    var now = performance.now();
+    if (now - lastSpark < 70) return;
+    lastSpark = now;
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement('span');
+      s.className = 'dyn-spark';
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      s.style.boxShadow = '0 0 10px 2px ' + s.style.background;
+      s.style.setProperty('--dyn-dx', ((Math.random() - 0.5) * 130).toFixed(0) + 'px');
+      s.style.setProperty('--dyn-dy', (-30 - Math.random() * 90).toFixed(0) + 'px');
+      stage.appendChild(s);
+      setTimeout(function (el) { el.remove(); }, 900, s);
+    }
+  }
+
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width - 0.5;
+    var ny = (e.clientY - r.top) / r.height - 0.5;
+    if (phone) {
+      phone.style.translate = (nx * 18).toFixed(1) + 'px ' + (ny * 12 - 6).toFixed(1) + 'px';
+      phone.style.rotate = (nx * 5).toFixed(2) + 'deg';
+      var pr = phone.getBoundingClientRect();
+      phone.style.setProperty('--dyn-mx', (((e.clientX - pr.left) / pr.width) * 100).toFixed(1) + '%');
+      phone.style.setProperty('--dyn-my', (((e.clientY - pr.top) / pr.height) * 100).toFixed(1) + '%');
+    }
+    if (watchWrap) {
+      watchWrap.style.translate = (nx * -26).toFixed(1) + 'px ' + (ny * -18 - 8).toFixed(1) + 'px';
+      if (!stage.classList.contains('dyn-phone-hover')) {
+        watchWrap.style.rotate = (nx * -9).toFixed(2) + 'deg';
+      }
+    }
+    orbits.forEach(function (o, i) {
+      o.style.rotate = (nx * (i ? -46 : 34)).toFixed(1) + 'deg';
+      o.style.scale = (1 + Math.abs(nx) * 0.14).toFixed(3);
+    });
+    if (stage.classList.contains('dyn-phone-hover') || stage.classList.contains('dyn-watch-hover')) {
+      spark(e.clientX - r.left, e.clientY - r.top);
+    }
+  });
+  stage.addEventListener('pointerleave', function () {
+    [phone, watchWrap].forEach(function (el) {
+      if (!el) return;
+      el.style.translate = '0 0';
+      el.style.rotate = '0deg';
+    });
+    orbits.forEach(function (o) { o.style.rotate = '0deg'; o.style.scale = '1'; });
+    stage.classList.remove('dyn-phone-hover', 'dyn-watch-hover');
+  });
+  if (phone) {
+    phone.addEventListener('pointerenter', function () { stage.classList.add('dyn-phone-hover'); });
+    phone.addEventListener('pointerleave', function () { stage.classList.remove('dyn-phone-hover'); });
+  }
+  if (watchWrap) {
+    watchWrap.addEventListener('pointerenter', function () { stage.classList.add('dyn-watch-hover'); });
+    watchWrap.addEventListener('pointerleave', function () { stage.classList.remove('dyn-watch-hover'); });
+  }
 })();
 </script>
 </body>

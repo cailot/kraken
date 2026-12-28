@@ -398,3 +398,830 @@ body :is(a, button, summary, input, select, textarea):focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .brand-button { transition: none; }
 }
+
+/* ============================================================
+   Dynamic effects layer (2026-12-28)
+   Existing structure and copy are unchanged; this layer only
+   adds motion. Everything is disabled for reduced-motion users
+   and pointer effects only run on fine-pointer devices.
+   ============================================================ */
+
+/* Scroll progress — brand spectrum bar under the nav */
+.dyn-progress {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--brand-spectrum);
+  pointer-events: none;
+}
+
+/* ---------- Hero stage ---------- */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgb(0 103 237 / 10%), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 5% 90%, rgb(255 206 39 / 12%), transparent 70%),
+    linear-gradient(160deg, #fbfcff, #eef4ff 55%, #fff8e6 130%);
+}
+.dyn-hero-canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.home-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(rgb(16 29 53 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(16 29 53 / 5%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 78%);
+  animation: dynGridDrift 26s linear infinite;
+  pointer-events: none;
+}
+@keyframes dynGridDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 56px 56px, 56px 56px; }
+}
+
+/* Animated gradient headline */
+.home-copy h1 span,
+.page-hero h1 .text-gradient {
+  background: linear-gradient(92deg, var(--blue), #7c3aed 38%, var(--red) 68%, #f59e0b 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dynGradientSlide 7s ease-in-out infinite alternate;
+}
+@keyframes dynGradientSlide {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* Hero entrance */
+.dyn-on .home-copy > * { animation: dynRise .9s cubic-bezier(.2,.7,.2,1) both; }
+.dyn-on .home-copy > *:nth-child(2) { animation-delay: .1s; }
+.dyn-on .home-copy > *:nth-child(3) { animation-delay: .2s; }
+.dyn-on .home-copy > *:nth-child(4) { animation-delay: .32s; }
+.dyn-on .home-copy > *:nth-child(5) { animation-delay: .44s; }
+@keyframes dynRise {
+  from { opacity: 0; transform: translateY(34px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* 3D device stage — tilt is driven by JS custom properties */
+.hero-devices { perspective: 1200px; }
+.hero-device-stage {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--dyn-rx, 0deg)) rotateY(var(--dyn-ry, 0deg));
+  transition: transform .35s ease-out;
+  will-change: transform;
+}
+.hero-device-stage::after {
+  position: absolute;
+  z-index: -2;
+  inset: -6% -4%;
+  content: "";
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgb(0 103 237 / 16%), rgb(255 206 39 / 16%), rgb(237 25 38 / 12%), rgb(39 169 54 / 14%), rgb(0 103 237 / 16%));
+  filter: blur(46px);
+  animation: dynAurora 16s linear infinite;
+}
+@keyframes dynAurora { to { transform: rotate(360deg); } }
+.hero-browser, .hero-phone, .hero-watch, .hero-device-label { will-change: translate; }
+.hero-device-label { animation: dynBob 5s ease-in-out infinite; }
+@keyframes dynBob { 50% { transform: translateY(-7px); } }
+.hero-loyalty span { animation: dynDotPop 3.2s ease-in-out infinite; }
+.hero-loyalty span:nth-child(2) { animation-delay: .15s; }
+.hero-loyalty span:nth-child(3) { animation-delay: .3s; }
+.hero-loyalty span:nth-child(4) { animation-delay: .45s; }
+.hero-loyalty span:nth-child(5) { animation-delay: .6s; }
+.hero-loyalty span:nth-child(6) { animation-delay: .75s; }
+.hero-loyalty span:nth-child(7) { animation-delay: .9s; }
+@keyframes dynDotPop { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.35); } }
+.hero-order { animation: dynOrderPulse 2.6s ease-in-out infinite; }
+@keyframes dynOrderPulse {
+  50% { box-shadow: 0 0 0 6px rgb(0 92 205 / 18%); }
+}
+.hero-watch .watch-screen .material-symbols-outlined { animation: dynBell 3.4s ease-in-out infinite; transform-origin: top center; }
+@keyframes dynBell {
+  0%, 72%, 100% { transform: rotate(0); }
+  78% { transform: rotate(14deg); }
+  84% { transform: rotate(-11deg); }
+  90% { transform: rotate(7deg); }
+  95% { transform: rotate(-4deg); }
+}
+.status-dot { animation: dynStatusPulse 2.4s ease-in-out infinite; }
+@keyframes dynStatusPulse {
+  50% { box-shadow: 0 0 0 7px rgb(33 134 50 / 12%); }
+}
+
+/* ---------- Buttons: shine sweep + magnetic nudge (JS) ---------- */
+.brand-button { position: relative; overflow: hidden; }
+.brand-button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / 45%) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform .65s ease;
+  pointer-events: none;
+}
+.brand-button:hover::after { transform: translateX(130%); }
+.brand-button--outline::after {
+  background: linear-gradient(115deg, transparent 32%, rgb(0 103 237 / 14%) 50%, transparent 68%);
+}
+
+/* ---------- Capability bar ---------- */
+.capabilities { position: relative; overflow: hidden; }
+.capabilities::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  content: "";
+  background: var(--brand-spectrum);
+  background-size: 200% 100%;
+  animation: dynGradientSlide 6s linear infinite alternate;
+}
+.capability-inner li { transition: transform .3s ease, color .3s ease; }
+.capability-inner li:hover { transform: translateY(-3px); }
+.capability-inner li span { display: inline-block; transition: transform .3s ease; }
+.capability-inner li:hover span { transform: scale(1.35) rotate(-6deg); }
+
+/* ---------- Stronger scroll reveal ---------- */
+.reveal-on .reveal {
+  opacity: 0;
+  transform: translateY(46px) scale(.975);
+  filter: blur(7px);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.16,.84,.24,1), filter .85s ease;
+}
+.reveal-on .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Cards: spotlight + tilt ---------- */
+.card-lift { position: relative; }
+.card-lift::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  background: radial-gradient(340px circle at var(--dyn-mx, 50%) var(--dyn-my, 50%), rgb(0 103 237 / 13%), transparent 65%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.card-lift:hover::before { opacity: 1; }
+.card-lift.dyn-tilting {
+  transition: transform .16s ease-out, box-shadow .3s ease, border-color .3s ease;
+}
+.service-icon, .project-art > .material-symbols-outlined {
+  transition: transform .45s cubic-bezier(.2,.7,.2,1.4);
+}
+.card-lift:hover .service-icon { transform: translateY(-4px) rotate(-5deg) scale(1.08); }
+.card-lift:hover .project-art > .material-symbols-outlined { transform: translateY(-5px) rotate(4deg) scale(1.1); }
+.project-art::before, .project-art::after { animation: dynRingSpin 22s linear infinite; }
+.project-art::after { animation-direction: reverse; }
+@keyframes dynRingSpin { to { rotate: 360deg; } }
+
+/* ---------- Dark spotlight sections: moving glow ---------- */
+.app-spotlight, #app-development { position: relative; }
+.app-spotlight::before, #app-development::before {
+  position: absolute;
+  inset: -40% -10%;
+  content: "";
+  background:
+    radial-gradient(ellipse 42% 38% at 22% 30%, rgb(0 103 237 / 32%), transparent 70%),
+    radial-gradient(ellipse 38% 34% at 82% 72%, rgb(255 206 39 / 20%), transparent 70%);
+  animation: dynGlowDrift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes dynGlowDrift {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to { transform: translate(3%, 3%) scale(1.12); }
+}
+
+/* Blobs get JS parallax via the independent translate property,
+   so their existing float animation keeps working. */
+.blob { will-change: translate; }
+
+/* ---------- Page-route transition ---------- */
+.dyn-page-in { animation: dynPageIn .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes dynPageIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Nav shadow once scrolled */
+.site-nav { transition: box-shadow .3s ease; }
+.site-nav.dyn-scrolled { box-shadow: 0 14px 34px -20px rgb(15 39 85 / 45%); }
+
+/* ---------- Reduced motion: everything off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dyn-progress { display: none; }
+  .home-hero::after,
+  .hero-device-stage::after,
+  .hero-device-label,
+  .hero-loyalty span,
+  .hero-order,
+  .hero-watch .watch-screen .material-symbols-outlined,
+  .status-dot,
+  .capabilities::after,
+  .project-art::before,
+  .project-art::after,
+  .app-spotlight::before,
+  #app-development::before,
+  .dyn-on .home-copy > *,
+  .dyn-page-in { animation: none !important; }
+  .home-copy h1 span,
+  .page-hero h1 .text-gradient {
+    animation: none;
+    background: none;
+    color: var(--action);
+    -webkit-text-fill-color: currentColor;
+  }
+  .hero-device-stage { transform: none; transition: none; }
+  .reveal-on .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .brand-button::after { display: none; }
+  .capability-inner li, .capability-inner li span { transition: none; }
+  .capability-inner li:hover, .capability-inner li:hover span { transform: none; }
+}
+
+/* ============================================================
+   Dynamic effects v2 (2026-12-28) — user feedback: "효과가 약해"
+   Much stronger, clearly visible motion below the hero too.
+   ============================================================ */
+
+/* Cursor glow following the pointer (desktop, created by JS) */
+.dyn-cursor-glow {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(0 103 237 / 14%), rgb(255 206 39 / 7%) 45%, transparent 68%);
+  translate: -50% -50%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Hero: denser glow, bigger aurora */
+.hero-device-stage::after { filter: blur(38px); opacity: .95; }
+.home-hero {
+  background:
+    radial-gradient(ellipse 65% 55% at 88% 6%, rgb(0 103 237 / 18%), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 2% 96%, rgb(255 206 39 / 20%), transparent 70%),
+    radial-gradient(ellipse 40% 36% at 55% 110%, rgb(237 25 38 / 10%), transparent 70%),
+    linear-gradient(160deg, #fbfcff, #e9f1ff 55%, #fff3d6 130%);
+}
+
+/* Capability bar: moving dark gradient + glowing numbers */
+.capabilities {
+  background: linear-gradient(100deg, #0b1628, #17345e 38%, #0b1628 62%, #12315e);
+  background-size: 220% 100%;
+  animation: dynGradientSlide 9s ease-in-out infinite alternate;
+}
+.capabilities::after { height: 5px; animation-duration: 3.2s; }
+.capability-inner li span { animation: dynNumberGlow 2.8s ease-in-out infinite; }
+.capability-inner li:nth-child(2) span { animation-delay: .35s; }
+.capability-inner li:nth-child(3) span { animation-delay: .7s; }
+.capability-inner li:nth-child(4) span { animation-delay: 1.05s; }
+@keyframes dynNumberGlow {
+  50% { transform: scale(1.45); text-shadow: 0 0 14px currentColor; }
+}
+.capability-inner li:hover { transform: translateY(-4px) scale(1.04); }
+
+/* Services section: animated aurora background + drifting grid */
+.home-services { position: relative; overflow: hidden; isolation: isolate; }
+.home-services::before {
+  position: absolute;
+  z-index: -2;
+  inset: -30% -10%;
+  content: "";
+  background:
+    radial-gradient(ellipse 40% 34% at 18% 22%, rgb(0 103 237 / 20%), transparent 70%),
+    radial-gradient(ellipse 36% 32% at 84% 30%, rgb(255 206 39 / 22%), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 62% 88%, rgb(237 25 38 / 13%), transparent 70%),
+    radial-gradient(ellipse 30% 28% at 8% 84%, rgb(39 169 54 / 14%), transparent 70%);
+  animation: dynGlowDrift 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.home-services::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(rgb(16 29 53 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(16 29 53 / 6%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 25%, transparent 80%);
+  animation: dynGridDrift 18s linear infinite;
+  pointer-events: none;
+}
+
+/* Section headings: spectrum underline sweep when revealed */
+.page-view section h2 { position: relative; }
+.page-view section h2::after {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: min(220px, 55%);
+  height: 5px;
+  border-radius: 99px;
+  content: "";
+  background: var(--brand-spectrum);
+  background-size: 200% 100%;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1) .25s;
+  animation: dynGradientSlide 4s linear infinite alternate;
+}
+.reveal.is-visible h2::after,
+section .reveal.is-visible + * h2::after { transform: translateX(-50%) scaleX(1); }
+/* Headings not wrapped in .reveal still get the line once JS marks the section */
+section.dyn-inview h2::after { transform: translateX(-50%) scaleX(1); }
+
+/* Cards: continuous float, spectrum top bar, stronger shadow */
+.card-lift {
+  animation: dynCardFloat 7s ease-in-out infinite;
+  box-shadow: 0 18px 38px -22px rgb(15 39 85 / 38%);
+}
+.card-lift:nth-child(2) { animation-delay: -1.6s; }
+.card-lift:nth-child(3) { animation-delay: -3.2s; }
+.card-lift:nth-child(4) { animation-delay: -4.8s; }
+@keyframes dynCardFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.card-lift::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 6px;
+  content: "";
+  background: var(--brand-spectrum);
+  background-size: 220% 100%;
+  animation: dynGradientSlide 5s linear infinite alternate;
+  pointer-events: none;
+}
+.card-lift::before {
+  background: radial-gradient(380px circle at var(--dyn-mx, 50%) var(--dyn-my, 50%), rgb(0 103 237 / 22%), rgb(255 206 39 / 10%) 45%, transparent 68%);
+}
+.card-lift:hover {
+  box-shadow: 0 34px 60px -24px rgb(15 39 85 / 55%), 0 0 0 2px rgb(0 103 237 / 25%);
+}
+
+/* Dark specialty card: animated gradient + light sweep */
+.service-card.text-on-primary {
+  background: linear-gradient(140deg, #0b1a33, #17345e 34%, #005ccd 58%, #0b1a33 92%);
+  background-size: 240% 240%;
+  animation: dynCardFloat 7s ease-in-out infinite, dynDarkCard 10s ease-in-out infinite alternate;
+}
+@keyframes dynDarkCard {
+  from { background-position: 0% 20%; }
+  to { background-position: 100% 85%; }
+}
+
+/* Icons keep moving */
+.service-icon { animation: dynIconBob 4.6s ease-in-out infinite; }
+.card-lift:nth-child(2) .service-icon { animation-delay: -1.2s; }
+.card-lift:nth-child(3) .service-icon { animation-delay: -2.4s; }
+.card-lift:nth-child(4) .service-icon { animation-delay: -3.6s; }
+@keyframes dynIconBob {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 0 -6px; rotate: -4deg; }
+  65% { translate: 0 2px; rotate: 3deg; }
+}
+.project-art > .material-symbols-outlined { animation: dynIconBob 5.4s ease-in-out infinite; }
+
+/* Checkmarks pop in one by one when the card appears */
+.reveal.is-visible li .material-symbols-outlined { animation: dynCheckPop .55s cubic-bezier(.2,.7,.2,1.6) both; }
+.reveal.is-visible li:nth-child(2) .material-symbols-outlined { animation-delay: .14s; }
+.reveal.is-visible li:nth-child(3) .material-symbols-outlined { animation-delay: .28s; }
+.reveal.is-visible li:nth-child(4) .material-symbols-outlined { animation-delay: .42s; }
+@keyframes dynCheckPop {
+  from { transform: scale(0) rotate(-40deg); }
+  to { transform: scale(1) rotate(0); }
+}
+
+/* Card links: arrow keeps nudging */
+.card-lift a .material-symbols-outlined,
+.card-lift a svg { animation: dynArrowNudge 1.9s ease-in-out infinite; }
+@keyframes dynArrowNudge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 6px 0; }
+}
+
+/* Stronger reveal */
+.reveal-on .reveal {
+  transform: translateY(72px) scale(.96) rotateX(10deg);
+  filter: blur(10px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.16,.84,.24,1), filter 1s ease;
+}
+.reveal-on .reveal.is-visible { transform: none; filter: none; }
+
+/* Buttons: breathing glow */
+.brand-button--primary { animation: dynButtonGlow 3s ease-in-out infinite; }
+@keyframes dynButtonGlow {
+  50% { box-shadow: 0 12px 30px -10px rgb(0 92 205 / 65%); }
+}
+
+/* Dark sections glow stronger */
+.app-spotlight::before, #app-development::before { animation-duration: 9s; opacity: 1.25; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dyn-cursor-glow { display: none; }
+  .capabilities, .capability-inner li span, .home-services::before,
+  .home-services::after, .card-lift, .card-lift::after,
+  .service-card.text-on-primary, .service-icon,
+  .project-art > .material-symbols-outlined,
+  .reveal.is-visible li .material-symbols-outlined,
+  .card-lift a .material-symbols-outlined,
+  .brand-button--primary { animation: none !important; }
+  .page-view section h2::after { transition: none; transform: translateX(-50%) scaleX(1); }
+  .reveal-on .reveal { transform: none; filter: none; }
+}
+
+/* ============================================================
+   Dynamic effects v3 (2026-12-28) — phone & watch hover show
+   in the Mobile apps spotlight section.
+   ============================================================ */
+.app-devices { perspective: 1100px; }
+.app-devices .dyn-orbit {
+  border-style: dashed !important;
+  border-color: rgb(255 255 255 / 22%) !important;
+  transition: scale .6s cubic-bezier(.2,.7,.2,1), border-color .6s ease;
+  will-change: rotate, scale;
+}
+.app-devices:hover .dyn-orbit { border-color: rgb(255 206 39 / 45%) !important; }
+
+/* Ground glow under the devices */
+.app-devices::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 2%;
+  left: 50%;
+  width: 72%;
+  height: 64px;
+  content: "";
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(0 103 237 / 45%), rgb(255 206 39 / 18%) 55%, transparent 72%);
+  filter: blur(18px);
+  translate: -50% 0;
+  transition: scale .6s ease, opacity .6s ease;
+  opacity: .55;
+  pointer-events: none;
+}
+.app-devices:hover::after { scale: 1.18 1.35; opacity: .95; }
+
+/* Phone */
+.app-spotlight .phone {
+  cursor: pointer;
+  transition: scale .55s cubic-bezier(.2,.7,.2,1.25), rotate .55s cubic-bezier(.2,.7,.2,1),
+    translate .3s ease-out, box-shadow .55s ease;
+  will-change: scale, rotate, translate;
+}
+.app-spotlight .phone::after {
+  position: absolute;
+  z-index: 6;
+  inset: 11px;
+  border-radius: 32px;
+  content: "";
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%);
+  transform: translateX(-160%) skewX(-12deg);
+  transition: transform .9s ease;
+  pointer-events: none;
+}
+.app-spotlight .phone-screen::after {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  content: "";
+  background: radial-gradient(240px circle at var(--dyn-mx, 50%) var(--dyn-my, 50%), rgb(255 255 255 / 38%), transparent 65%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.app-devices.dyn-phone-hover .phone {
+  scale: 1.07;
+  box-shadow: 0 50px 90px -22px rgb(0 0 0 / 75%), 0 0 0 2px rgb(255 206 39 / 55%),
+    0 0 70px -8px rgb(0 103 237 / 75%), inset 0 0 0 2px #3d5a8a;
+}
+.app-devices.dyn-phone-hover .phone::after { transform: translateX(160%) skewX(-12deg); }
+.app-devices.dyn-phone-hover .phone-screen::after { opacity: 1; }
+
+/* Class rows slide and light up, + buttons spin */
+.app-spotlight .phone-screen .space-y-3 > div {
+  transition: translate .45s cubic-bezier(.2,.7,.2,1.3), box-shadow .45s ease, background-color .45s ease;
+}
+.app-devices.dyn-phone-hover .phone-screen .space-y-3 > div {
+  translate: 7px 0;
+  box-shadow: 0 10px 22px -10px rgb(15 39 85 / 45%);
+}
+.app-devices.dyn-phone-hover .phone-screen .space-y-3 > div:nth-child(2) { transition-delay: .07s; }
+.app-devices.dyn-phone-hover .phone-screen .space-y-3 > div:nth-child(3) { transition-delay: .14s; }
+.app-spotlight .phone-screen .rounded-full .material-symbols-outlined {
+  transition: rotate .5s cubic-bezier(.2,.7,.2,1.5), scale .5s ease;
+}
+.app-devices.dyn-phone-hover .phone-screen .rounded-full .material-symbols-outlined {
+  rotate: 180deg;
+  scale: 1.25;
+}
+/* Bottom nav icons bounce */
+.app-devices.dyn-phone-hover .phone-screen .absolute .material-symbols-outlined {
+  animation: dynNavBounce .7s ease-in-out infinite alternate;
+}
+.app-devices.dyn-phone-hover .phone-screen .absolute .material-symbols-outlined:nth-child(2) { animation-delay: .12s; }
+.app-devices.dyn-phone-hover .phone-screen .absolute .material-symbols-outlined:nth-child(3) { animation-delay: .24s; }
+@keyframes dynNavBounce { to { translate: 0 -5px; } }
+
+/* Watch */
+.app-spotlight .watch-wrap {
+  cursor: pointer;
+  transition: scale .55s cubic-bezier(.2,.7,.2,1.35), rotate .55s cubic-bezier(.2,.7,.2,1),
+    translate .3s ease-out;
+  will-change: scale, rotate, translate;
+}
+.app-spotlight .watch { transition: box-shadow .55s ease; }
+.app-spotlight .watch-screen { transition: box-shadow .55s ease, background-color .55s ease; }
+.app-spotlight .watch-wrap::before,
+.app-spotlight .watch-wrap::after {
+  position: absolute;
+  z-index: -1;
+  inset: 18% -12%;
+  border: 2px solid rgb(255 206 39 / 0%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.app-devices.dyn-watch-hover .watch-wrap { scale: 1.16; }
+.app-devices.dyn-watch-hover .watch {
+  box-shadow: 0 34px 60px -16px rgb(0 0 0 / 80%), 0 0 0 2px rgb(255 206 39 / 70%),
+    0 0 64px -6px rgb(255 206 39 / 80%), inset 0 0 0 2px #3d5a8a;
+}
+.app-devices.dyn-watch-hover .watch-screen {
+  background: #1a1405;
+  box-shadow: inset 0 0 26px rgb(255 206 39 / 45%);
+}
+.app-devices.dyn-watch-hover .watch-wrap::before { animation: dynWatchRing 1.5s ease-out infinite; }
+.app-devices.dyn-watch-hover .watch-wrap::after { animation: dynWatchRing 1.5s ease-out .55s infinite; }
+@keyframes dynWatchRing {
+  from { scale: .75; border-color: rgb(255 206 39 / 75%); }
+  to { scale: 1.55; border-color: rgb(255 206 39 / 0%); }
+}
+.app-spotlight .watch-screen p:nth-child(2) { transition: scale .45s cubic-bezier(.2,.7,.2,1.6); }
+.app-devices.dyn-watch-hover .watch-screen p:nth-child(2) { scale: 1.22; }
+
+/* Cross-reaction: hovering one device wakes the other */
+.app-devices.dyn-phone-hover .watch-wrap { animation: dynWatchWake .8s ease-in-out infinite alternate; }
+@keyframes dynWatchWake {
+  from { rotate: -4deg; }
+  to { rotate: 4deg; translate: 0 -8px; }
+}
+.app-devices.dyn-phone-hover .watch-screen { box-shadow: inset 0 0 20px rgb(255 206 39 / 55%); }
+.app-devices.dyn-watch-hover .phone-screen .space-y-3 > div:first-child {
+  translate: 7px 0;
+  background-color: #fff7dd;
+  box-shadow: 0 10px 24px -10px rgb(245 166 0 / 65%);
+}
+
+/* Sparkles spawned by JS while hovering the devices */
+.dyn-spark {
+  position: absolute;
+  z-index: 20;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: dynSparkFly .85s ease-out forwards;
+}
+@keyframes dynSparkFly {
+  from { translate: 0 0; scale: 1; opacity: 1; }
+  to { translate: var(--dyn-dx, 0) var(--dyn-dy, -60px); scale: .15; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-devices .dyn-orbit, .app-devices::after,
+  .app-spotlight .phone, .app-spotlight .phone::after,
+  .app-spotlight .phone-screen::after,
+  .app-spotlight .phone-screen .space-y-3 > div,
+  .app-spotlight .watch-wrap, .app-spotlight .watch,
+  .app-spotlight .watch-screen { transition: none; }
+  .app-devices.dyn-phone-hover .watch-wrap,
+  .app-devices.dyn-watch-hover .watch-wrap::before,
+  .app-devices.dyn-watch-hover .watch-wrap::after,
+  .app-devices.dyn-phone-hover .phone-screen .absolute .material-symbols-outlined,
+  .dyn-spark { animation: none !important; }
+  .dyn-spark { display: none; }
+}
+
+/* Light-sweep effects removed at user's request (2026-12-28) */
+.app-spotlight .phone::after,
+.brand-button::after { display: none !important; }
+
+/* Coloured spectrum lines: still by default, animate only on hover
+   (user feedback 2026-12-28: constant movement is dizzying). */
+.capabilities::after,
+.card-lift::after,
+.page-view section h2::after { animation: none; }
+.capabilities:hover::after { animation: dynGradientSlide 3.2s linear infinite alternate; }
+.card-lift:hover::after { animation: dynGradientSlide 2.2s linear infinite alternate; }
+.page-view section:hover h2::after { animation: dynGradientSlide 2.6s linear infinite alternate; }
+
+/* Stagger spectrum-line starting colours per card so neighbouring
+   cards do not all start on red/yellow (user feedback 2026-12-28). */
+.card-lift:nth-child(1)::after { background-position: 0% 50%; }
+.card-lift:nth-child(2)::after { background-position: 45% 50%; }
+.card-lift:nth-child(3)::after { background-position: 90% 50%; }
+.card-lift:nth-child(4)::after { background-position: 22% 50%; }
+.card-lift:nth-child(5)::after { background-position: 17% 50%; }
+.card-lift:nth-child(6)::after { background-position: 50% 50%; }
+.card-lift:nth-child(7)::after { background-position: 84% 50%; }
+.card-lift:nth-child(8)::after { background-position: 25% 50%; }
+
+/* Footer email addresses must stay on one line (2026-12-28) */
+.site-footer a[href^="mailto:"] {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  font-size: clamp(0.82rem, 1.15vw, 0.95rem);
+}
+.site-footer li { min-width: 0; }
+
+/* Contact page professional content blocks (2026-12-28) */
+.contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+.contact-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 85%);
+  color: var(--ink);
+  font: 600 0.85rem/1.3 var(--body);
+  transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.contact-chips li:hover {
+  translate: 0 -3px;
+  border-color: #a1bdeb;
+  box-shadow: 0 12px 24px -16px rgb(15 39 85 / 45%);
+}
+.contact-chips .material-symbols-outlined { color: var(--action); font-size: 18px; }
+
+.contact-steps { display: grid; gap: 1.1rem; }
+.contact-steps li {
+  display: flex;
+  gap: 1rem;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 82%);
+  transition: translate .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.contact-steps li:hover {
+  translate: 6px 0;
+  border-color: #a1bdeb;
+  box-shadow: 0 16px 32px -22px rgb(15 39 85 / 50%);
+}
+.contact-step-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--action), #17345e);
+  color: #fff;
+  font: 800 1rem/1 var(--display);
+  box-shadow: 0 10px 20px -10px rgb(0 92 205 / 70%);
+}
+.contact-steps h4 { color: var(--ink); font: 700 1rem/1.35 var(--display); margin-bottom: 0.25rem; }
+.contact-steps p { color: var(--muted); font: 400 0.925rem/1.55 var(--body); }
+
+.contact-why {
+  padding: 1.4rem 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #0e1c34, #17345e 70%, #1d447c);
+  color: #fff;
+  box-shadow: 0 24px 44px -26px rgb(11 26 51 / 70%);
+}
+.contact-why h3 { color: #fff; }
+.contact-checks { display: grid; gap: 0.8rem; }
+.contact-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: rgb(255 255 255 / 88%);
+  font: 500 0.95rem/1.5 var(--body);
+}
+.contact-checks .material-symbols-outlined { color: var(--yellow); font-size: 20px; margin-top: 1px; }
+
+.contact-panel :is(input, select, textarea) {
+  transition: border-color .25s ease, box-shadow .25s ease, translate .25s ease;
+}
+.contact-panel :is(input, select, textarea):focus {
+  translate: 0 -2px;
+  box-shadow: 0 12px 26px -18px rgb(0 92 205 / 55%);
+}
+.contact-privacy {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font: 400 0.85rem/1.45 var(--body);
+}
+.contact-privacy .material-symbols-outlined { color: #218632; font-size: 17px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-chips li, .contact-steps li,
+  .contact-panel :is(input, select, textarea) { transition: none; }
+  .contact-chips li:hover, .contact-steps li:hover { translate: none; }
+}
+
+/* Services / Our Work heroes share the home hero background:
+   aurora gradients, drifting grid and particle-network canvas
+   (user request 2026-12-29). */
+.page-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgb(0 103 237 / 10%), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 5% 90%, rgb(255 206 39 / 12%), transparent 70%),
+    linear-gradient(160deg, #fbfcff, #eef4ff 55%, #fff8e6 130%);
+}
+.page-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(rgb(16 29 53 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(16 29 53 / 5%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 78%);
+  animation: dynGridDrift 26s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero::after { animation: none; }
+}
+
+/* Contact page shares the hero background too (user request 2026-12-29). */
+.contact-page {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 55% 32% at 85% 4%, rgb(0 103 237 / 10%), transparent 70%),
+    radial-gradient(ellipse 45% 28% at 5% 38%, rgb(255 206 39 / 12%), transparent 70%),
+    linear-gradient(160deg, #fbfcff, #eef4ff 55%, #fff8e6 130%);
+}
+.contact-page::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(rgb(16 29 53 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(16 29 53 / 5%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 45% at 50% 18%, #000 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 45% at 50% 18%, #000 25%, transparent 75%);
+  animation: dynGridDrift 26s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-page::after { animation: none; }
+}
+
+/* Contact: hero effect only in the header band, like Our Work
+   (user request 2026-12-29). */
+.contact-page {
+  padding-top: 0;
+  background: linear-gradient(180deg, #fbfcff, #fff 40%);
+}
+.contact-page::after { content: none; }
+.contact-hero { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.contact-hero h1 { max-width: none; margin-inline: 0; }
+.contact-body { padding-top: clamp(3rem, 6vw, 5rem); }
