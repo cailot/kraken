@@ -825,7 +825,6 @@ header.site .btn-call{border:0;box-shadow:none;transform:none;translate:none}
         p.x += p.vx; p.y += p.vy;
         if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
         if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
-        }
         p.ph += 0.02;
         var wob = 1 + Math.sin(p.ph) * 0.12, rr = p.r * wob;
         ctx.fillStyle = 'rgba(' + p.c + ',0.5)';
