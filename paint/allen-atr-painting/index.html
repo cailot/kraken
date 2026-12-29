@@ -607,7 +607,7 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
         </div>
         <label>Tell us a bit more<textarea name="details" placeholder="e.g. 3-bed weatherboard, walls and ceilings, hoping to start next month…"></textarea></label>
         <button class="btn btn-accent" type="submit">Request my free quote</button>
-        <p class="form-note">No spam, no obligation. Your details go straight to Dave.</p>
+        <p class="form-note">No spam, no obligation. Your details go straight to Allen.</p>
         <div class="form-result" id="formResult" hidden>
           <p id="formResultText"></p>
           <div class="row">
@@ -628,7 +628,7 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
 </footer>
 
 <div class="mobile-bar">
-  <a class="btn btn-navy" href="tel:+61449504504">📞 Call Dave</a>
+  <a class="btn btn-navy" href="tel:+61449504504">📞 Call Allen</a>
   <a class="btn btn-accent" href="#quote">Free quote</a>
 </div>
 
@@ -685,13 +685,13 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var d = new FormData(form);
-    lastMessage = 'Hi Dave, I’d like a free painting quote.\n' +
+    lastMessage = 'Hi Allen, I’d like a free painting quote.\n' +
       'Name: ' + d.get('name') + '\n' +
       'Mobile: ' + d.get('phone') + '\n' +
       'Suburb: ' + d.get('suburb') + '\n' +
       'Job: ' + d.get('job') +
       (d.get('details') ? '\nDetails: ' + d.get('details') : '');
-    resultText.textContent = 'Thanks, ' + String(d.get('name')).split(' ')[0] + '! Your request is ready — tap below to send it straight to Dave’s phone.';
+    resultText.textContent = 'Thanks, ' + String(d.get('name')).split(' ')[0] + '! Your request is ready — tap below to send it straight to Allen’s phone.';
     smsLink.href = 'sms:+61449504504?&body=' + encodeURIComponent(lastMessage);
     result.hidden = false;
     result.scrollIntoView({behavior:'smooth',block:'nearest'});
