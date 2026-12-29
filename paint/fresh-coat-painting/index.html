@@ -260,8 +260,8 @@ section:hover h2::after{animation:dynGradientSlide 2.6s linear infinite alternat
 .dyn-reveal.dyn-in{opacity:1;transform:none;filter:none}
 
 /* service rows */
-.svc-row{position:relative;transition:background .3s,translate .35s,box-shadow .35s;border-radius:12px}
-.svc-row::before{content:"";position:absolute;left:0;top:14%;height:72%;width:5px;border-radius:99px;
+.svc-row{position:relative;padding-left:22px;transition:background .3s,translate .35s,box-shadow .35s;border-radius:12px}
+.svc-row::before{content:"";position:absolute;left:4px;top:14%;height:72%;width:5px;border-radius:99px;
   background:linear-gradient(180deg,var(--accent),var(--teal));transform:scaleY(0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .svc-row:hover{translate:8px 0;box-shadow:0 18px 36px -26px rgba(18,58,77,.5)}
 .svc-row:hover::before{transform:scaleY(1)}
