@@ -1233,3 +1233,9 @@ section.dyn-inview h2::after { transform: translateX(-50%) scaleX(1); }
   .home-hero-inner{grid-template-columns:minmax(0,1fr)!important;gap:1.75rem!important}
   .hero-devices{width:min(100%,34rem)!important;margin-inline:auto}
 }
+
+/* 2026-12-30: canvas must never take layout space; headers compact at all widths */
+.dyn-hero-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
+.home-hero,.page-hero,.contact-hero{position:relative}
+.page-hero{padding-block:clamp(2rem,4vw,3.5rem)!important}
+.contact-hero{padding-block:clamp(2rem,4vw,3.5rem)!important}
