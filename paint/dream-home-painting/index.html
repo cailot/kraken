@@ -431,7 +431,7 @@ header.site .btn-call{border:0;box-shadow:none;transform:none;translate:none}
 .seg button[aria-pressed="true"]{background:var(--vivid-1)!important;color:#fff!important}
 figure.job[data-ba="1"]{position:relative;overflow:hidden;border-radius:16px}
 figure.job[data-ba="1"] img{opacity:0;transform:none!important}
-.ba-thumb{position:absolute;top:0;bottom:0;width:50%;background-repeat:no-repeat;background-size:232% 232%;pointer-events:none}
+.ba-thumb{position:absolute;top:0;bottom:0;width:50%;background-repeat:no-repeat;background-size:232% 262%;pointer-events:none}
 .ba-thumb.before{left:0;background-position:50% 0;border-right:2px solid #fff}
 .ba-thumb.after{right:0;background-position:50% 100%}
 </style>
@@ -522,7 +522,7 @@ figure.job[data-ba="1"] img{opacity:0;transform:none!important}
         
         <figure class="job" data-ba="1" title="Click for before / after"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb64KNmfVyGq8-stig6e0rPjMJPk2Qg2jaiFL16H63cB1yq7QkSL4hH2446yptTnTIfmZat4u8QF4GA02-Viabu_nwJki24h47b8rJxaGp9jOBgLjIMxRdZvPTphyiMPYTeCNVCZoA5E4XMG=w1600" alt="Dream Home Painting work photo 5 of 8" loading="lazy"><figcaption><b>Work photo 4</b><span>From Dream Home Painting on Google</span></figcaption></figure>
         <figure class="job rev" data-ba="1" title="Click for before / after"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4KLQgOvQZdnE2VIEIUBSH6BppPiENEAJGf_u3vu_JrGzvbhPhoeDVq2tGLJT6R56ptyDPVRpKnSMpowTLad-CO1JwSWyfomkt_domzhgvEnfw_IYALpk6vjolhLy08Qf0usJ9WIAhvoHAx=w1600" alt="Dream Home Painting work photo 6 of 8" loading="lazy"><figcaption><b>Work photo 5</b><span>From Dream Home Painting on Google</span></figcaption></figure>
-        <figure class="job" data-ba="side" title="Click for before / after"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7u-Gf5NKrbKtNwK1vpine7EOxoOBpdYxP_uo7qTwouiflUSKxHJkHX3PSnwD8bzcsF6mS2rm_E2-Jlpdc8n8cWQXZwToqiYQP018SpzpcTp01vCh0Cr1rmERySjFg3JPS5RGvXvyaCrsM=w1600" alt="Dream Home Painting work photo 7 of 8" loading="lazy"><figcaption><b>Work photo 6</b><span>From Dream Home Painting on Google</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511201.jpg" alt="Dream Home Painting work photo 7 of 8" loading="lazy"><figcaption><b>Work photo 6</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
         <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/3289685.jpg" alt="Dream Home Painting work photo 8 of 8" loading="lazy"><figcaption><b>Work photo 7</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
         </div>
         <button class="gallery-arrow" type="button" aria-label="Next photos" onclick="document.querySelector('.gallery').scrollBy({left:360,behavior:'smooth'})">›</button>
@@ -969,7 +969,7 @@ figure.job[data-ba="1"] img{opacity:0;transform:none!important}
 function set(v){bf.style.clipPath='inset(0 '+(100-v)+'% 0 0)';ln.style.left=v+'%';}
 rg.addEventListener('input',function(){set(+rg.value);});
 document.querySelectorAll('.gallery .job').forEach(function(f){f.addEventListener('click',function(){var img=f.querySelector('img');if(!img)return;
-if(f.dataset.ba){bf.style.backgroundImage='url('+img.src+')';af.style.backgroundImage='url('+img.src+')';if(f.dataset.ba==='side'){bf.style.backgroundSize='200% 100%';af.style.backgroundSize='200% 100%';bf.style.backgroundPosition='left center';af.style.backgroundPosition='right center';}else{bf.style.backgroundSize='100% 200%';af.style.backgroundSize='100% 200%';var rv=fig.classList.contains('rev');bf.style.backgroundPosition=rv?'center bottom':'center top';af.style.backgroundPosition=rv?'center top':'center bottom';}rg.style.display='';document.querySelectorAll('.ba-tag').forEach(function(t){t.style.display='';});ln.style.display='';document.querySelector('.ba-cap').style.display='';}
+if(f.dataset.ba){bf.style.backgroundImage='url('+img.src+')';af.style.backgroundImage='url('+img.src+')';if(f.dataset.ba==='side'){bf.style.backgroundSize='200% 100%';af.style.backgroundSize='200% 100%';bf.style.backgroundPosition='left center';af.style.backgroundPosition='right center';}else{bf.style.backgroundSize='100% 224%';af.style.backgroundSize='100% 224%';var rv=fig.classList.contains('rev');bf.style.backgroundPosition=rv?'center bottom':'center top';af.style.backgroundPosition=rv?'center top':'center bottom';}rg.style.display='';document.querySelectorAll('.ba-tag').forEach(function(t){t.style.display='';});ln.style.display='';document.querySelector('.ba-cap').style.display='';}
 else{bf.style.backgroundImage='none';af.style.backgroundImage='url('+img.src+')';af.style.backgroundSize='cover';af.style.backgroundPosition='center';rg.style.display='none';document.querySelectorAll('.ba-tag').forEach(function(t){t.style.display='none';});ln.style.display='none';document.querySelector('.ba-cap').style.display='none';set(0);}
 rg.value=50;if(f.dataset.ba)set(50);ov.classList.add('open');});});
 function close(){ov.classList.remove('open');}
