@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페인트 배경 효과 비교</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#101820;color:#fff;padding:24px}
+h1{margin:0 0 6px}p{color:#c7d3d8;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border-radius:18px;overflow:hidden;background:#182635}.stage{position:relative;height:340px;background:linear-gradient(135deg,#ff4d7e,#ff7a59 55%,#ffb03a)}
+canvas{position:absolute;inset:0;width:100%;height:100%}.label{position:absolute;left:20px;top:20px;font-size:34px;font-weight:800;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.meta{padding:16px 18px}.meta b{font-size:19px}.meta span{display:block;color:#c7d3d8;margin-top:4px}
+</style></head><body><h1>페인트 배경 효과 3가지 비교</h1><p>마음에 드는 번호를 골라 주세요.</p><div class="grid">
+<div class="card"><div class="stage"><canvas id="c1"></canvas><div class="label">FRESHEN UP<br>YOUR HOME</div></div><div class="meta"><b>1. 페인트 방울</b><span>색색의 방울이 둥둥 떠다닙니다.</span></div></div>
+<div class="card"><div class="stage"><canvas id="c2"></canvas><div class="label">FRESHEN UP<br>YOUR HOME</div></div><div class="meta"><b>2. 롤러 붓자국</b><span>넓은 붓자국이 천천히 지나갑니다.</span></div></div>
+<div class="card"><div class="stage"><canvas id="c3"></canvas><div class="label">FRESHEN UP<br>YOUR HOME</div></div><div class="meta"><b>3. 물감 번짐</b><span>색 덩어리가 번지듯 섞입니다.</span></div></div>
+</div><script>
+function setup(id){var c=document.getElementById(id),x=c.getContext('2d');function rs(){var r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);c._w=r.width;c._h=r.height}rs();addEventListener('resize',rs);return[c,x]}
+var COL=['255,209,102','255,255,255','56,182,255','255,46,136','0,180,162'];
+(function(){var s=setup('c1'),c=s[0],x=s[1],ps=[];for(var i=0;i<34;i++)ps.push({x:Math.random()*600,y:Math.random()*340,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:5+Math.random()*13,ph:Math.random()*6.28,c:COL[i%5]});
+(function step(){x.clearRect(0,0,c._w,c._h);ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.ph+=.02;if(p.x<-25)p.x=c._w+25;if(p.x>c._w+25)p.x=-25;if(p.y<-25)p.y=c._h+25;if(p.y>c._h+25)p.y=-25;var rr=p.r*(1+Math.sin(p.ph)*.12);x.fillStyle='rgba('+p.c+',.5)';x.beginPath();x.moveTo(p.x,p.y-rr*1.5);x.bezierCurveTo(p.x+rr,p.y-rr*.2,p.x+rr*.85,p.y+rr,p.x,p.y+rr);x.bezierCurveTo(p.x-rr*.85,p.y+rr,p.x-rr,p.y-rr*.2,p.x,p.y-rr*1.5);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(p.x-rr*.32,p.y+rr*.05,Math.max(1.2,rr*.18),0,6.29);x.fill()});requestAnimationFrame(step)})()})();
+(function(){var s=setup('c2'),c=s[0],x=s[1],t=0;(function step(){t+=.006;x.clearRect(0,0,c._w,c._h);for(var i=0;i<5;i++){var y=((i*86+t*46)%(c._h+140))-70;x.save();x.translate(c._w/2,y);x.rotate(-.14);x.fillStyle='rgba('+COL[i%5]+',.34)';var w=c._w*.78;x.beginPath();x.roundRect(-w/2,-24,w,48,24);x.fill();x.fillStyle='rgba(255,255,255,.16)';for(var j=0;j<7;j++){x.beginPath();x.roundRect(-w/2+12,-18+j*6,w-24,2.4,2);x.fill()}x.restore()}requestAnimationFrame(step)})()})();
+(function(){var s=setup('c3'),c=s[0],x=s[1],ps=[];for(var i=0;i<9;i++)ps.push({x:Math.random()*600,y:Math.random()*340,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:70+Math.random()*90,c:COL[i%5]});
+(function step(){x.clearRect(0,0,c._w,c._h);x.globalCompositeOperation='lighter';ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<-120)p.x=c._w+120;if(p.x>c._w+120)p.x=-120;if(p.y<-120)p.y=c._h+120;if(p.y>c._h+120)p.y=-120;var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba('+p.c+',.5)');g.addColorStop(1,'rgba('+p.c+',0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill()});x.globalCompositeOperation='source-over';requestAnimationFrame(step)})()})();
+</script></body></html>
