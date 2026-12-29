@@ -328,6 +328,69 @@ form input:focus,form select:focus,form textarea:focus{outline:none;border-color
   .dyn-cursor-glow{display:none}
 }
 
+/* ===== Vivid painter palette (2026-12-29) ===== */
+:root{--vivid-1:#ff5d3b;--vivid-2:#ffb400;--vivid-3:#00b4a2;--vivid-4:#0077ff;--vivid-5:#7c3aed;--vivid-6:#ff2e88}
+header.site{border-bottom:0;box-shadow:0 4px 0 0 transparent}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--vivid-1) 0 17%,var(--vivid-2) 17% 34%,var(--vivid-3) 34% 51%,var(--vivid-4) 51% 68%,var(--vivid-5) 68% 85%,var(--vivid-6) 85% 100%)}
+header.site{position:sticky}
+.swatches i:nth-child(1){background:var(--vivid-1)} .swatches i:nth-child(2){background:var(--vivid-2)} .swatches i:nth-child(3){background:var(--vivid-3)}
+.logo small{color:var(--vivid-4)}
+nav.main a:hover{color:var(--vivid-1)}
+.btn-accent{background:linear-gradient(92deg,var(--vivid-1),var(--vivid-2));color:#fff}
+.btn-accent:hover{box-shadow:0 16px 34px -14px rgba(255,93,59,.8)}
+.btn-call{background:linear-gradient(92deg,var(--vivid-4),var(--vivid-5))}
+.hero{background:
+  radial-gradient(ellipse 55% 60% at 88% 0%,rgba(0,180,162,.55),transparent 70%),
+  radial-gradient(ellipse 45% 50% at 0% 100%,rgba(255,46,136,.35),transparent 70%),
+  radial-gradient(ellipse 40% 45% at 55% 110%,rgba(255,180,0,.35),transparent 70%),
+  linear-gradient(155deg,#0b2a6b 0%,#123a4d 55%,#3b1470 100%)}
+.hero h1 em{background:linear-gradient(92deg,var(--vivid-2),var(--vivid-1) 45%,var(--vivid-6) 80%,var(--vivid-2));
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .eyebrow{color:#ffd166}
+.trust li:nth-child(1){border-color:var(--vivid-2)} .trust li:nth-child(2){border-color:var(--vivid-3)}
+.trust li:nth-child(3){border-color:var(--vivid-6)} .trust li:nth-child(4){border-color:var(--vivid-4)}
+.trust li::before{color:var(--vivid-2)}
+.eyebrow{color:var(--vivid-1)}
+section h2::after{background:linear-gradient(90deg,var(--vivid-1) 0 17%,var(--vivid-2) 17% 34%,var(--vivid-3) 34% 51%,var(--vivid-4) 51% 68%,var(--vivid-5) 68% 85%,var(--vivid-6) 85% 100%);background-size:220% 100%}
+.svc-row:nth-child(1) .svc-num{color:var(--vivid-1)} .svc-row:nth-child(2) .svc-num{color:var(--vivid-3)}
+.svc-row:nth-child(3) .svc-num{color:var(--vivid-6)} .svc-row:nth-child(4) .svc-num{color:var(--vivid-4)}
+.svc-row:nth-child(5) .svc-num{color:var(--vivid-5)}
+.svc-row:nth-child(1)::before{background:linear-gradient(180deg,var(--vivid-1),var(--vivid-2))}
+.svc-row:nth-child(2)::before{background:linear-gradient(180deg,var(--vivid-3),var(--vivid-4))}
+.svc-row:nth-child(3)::before{background:linear-gradient(180deg,var(--vivid-6),var(--vivid-5))}
+.svc-row:nth-child(4)::before{background:linear-gradient(180deg,var(--vivid-4),var(--vivid-3))}
+.svc-row:nth-child(5)::before{background:linear-gradient(180deg,var(--vivid-5),var(--vivid-6))}
+.svc-price{color:var(--vivid-1)}
+.work{background:linear-gradient(180deg,#fff7ed,var(--surface) 55%)}
+@media (prefers-color-scheme:dark){.work{background:linear-gradient(180deg,#241a12,var(--surface) 55%)}}
+figure.job figcaption{background:linear-gradient(transparent,rgba(59,20,112,.88))}
+figure.job:nth-child(2) figcaption{background:linear-gradient(transparent,rgba(0,77,90,.9))}
+figure.job:nth-child(3) figcaption{background:linear-gradient(transparent,rgba(120,20,60,.9))}
+.steps li:nth-child(1) .step-n{background:var(--vivid-1);color:#fff}
+.steps li:nth-child(2) .step-n{background:var(--vivid-3);color:#fff}
+.steps li:nth-child(3) .step-n{background:var(--vivid-4);color:#fff}
+.steps li:nth-child(4) .step-n{background:var(--vivid-6);color:#fff}
+.estimator{background:linear-gradient(150deg,#0b2a6b,#3b1470 70%,#7a1042)}
+.estimator::before,.review::before{background:linear-gradient(90deg,var(--vivid-1) 0 17%,var(--vivid-2) 17% 34%,var(--vivid-3) 34% 51%,var(--vivid-4) 51% 68%,var(--vivid-5) 68% 85%,var(--vivid-6) 85% 100%);background-size:220% 100%}
+.seg button[aria-pressed="true"]{background:linear-gradient(92deg,var(--vivid-1),var(--vivid-2));border-color:transparent;color:#fff}
+.estimator input[type=range]{accent-color:var(--vivid-6)}
+.range-val{color:#ffd166}
+.reviews{background:linear-gradient(180deg,#eef6ff,#fdf2f8)}
+@media (prefers-color-scheme:dark){.reviews{background:linear-gradient(180deg,#10202f,#241326)}}
+.review .stars,.rating-card .stars{color:var(--vivid-2)}
+.areas li:nth-child(4n+1):hover{background:var(--vivid-1);border-color:var(--vivid-1)}
+.areas li:nth-child(4n+2):hover{background:var(--vivid-3);border-color:var(--vivid-3)}
+.areas li:nth-child(4n+3):hover{background:var(--vivid-4);border-color:var(--vivid-4)}
+.areas li:nth-child(4n):hover{background:var(--vivid-6);border-color:var(--vivid-6)}
+details summary:hover{color:var(--vivid-1)}
+.quote{background:
+  radial-gradient(ellipse 50% 55% at 90% 0%,rgba(0,180,162,.5),transparent 70%),
+  radial-gradient(ellipse 40% 45% at 0% 100%,rgba(255,46,136,.35),transparent 70%),
+  linear-gradient(155deg,#0b2a6b,#123a4d 60%,#3b1470)}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-3);box-shadow:0 12px 26px -18px rgba(0,180,162,.7)}
+.dyn-progress{background:linear-gradient(90deg,var(--vivid-1) 0 17%,var(--vivid-2) 17% 34%,var(--vivid-3) 34% 51%,var(--vivid-4) 51% 68%,var(--vivid-5) 68% 85%,var(--vivid-6) 85% 100%)}
+
 </style>
 </head>
 <body>
