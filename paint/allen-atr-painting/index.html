@@ -391,6 +391,11 @@ details summary:hover{color:var(--vivid-1)}
 form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-3);box-shadow:0 12px 26px -18px rgba(0,180,162,.7)}
 .dyn-progress{background:linear-gradient(90deg,var(--vivid-1) 0 17%,var(--vivid-2) 17% 34%,var(--vivid-3) 34% 51%,var(--vivid-4) 51% 68%,var(--vivid-5) 68% 85%,var(--vivid-6) 85% 100%)}
 
+.gallery-wrap{display:flex;align-items:center;gap:10px;margin-top:36px}
+.gallery{display:flex!important;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;flex:1}
+.gallery .job{flex:0 0 min(340px,82vw);scroll-snap-align:start}
+.gallery-arrow{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--vivid-1),var(--vivid-6));color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.gallery-hint{text-align:center;color:var(--muted);margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -469,20 +474,21 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
     <div class="wrap">
       <p class="eyebrow">Recent work</p>
       <h2>Fresh off the roller</h2>
-      <div class="gallery">
-        <figure class="job">
-          <img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186602.jpg" alt="Allen ATR Painting interior painting work" loading="lazy">
-          <figcaption><b>Exterior repaint</b><span>Allen ATR Painting work photo</span></figcaption>
-        </figure>
-        <figure class="job">
-          <img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186603.jpg" alt="Allen ATR Painting freshly painted room" loading="lazy">
-          <figcaption><b>Interior painting</b><span>Allen ATR Painting work photo</span></figcaption>
-        </figure>
-        <figure class="job">
-          <img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186604.jpg" alt="Allen ATR Painting painting in progress" loading="lazy">
-          <figcaption><b>Freshly painted room</b><span>Allen ATR Painting work photo</span></figcaption>
-        </figure>
+      <div class="gallery-wrap">
+        <button class="gallery-arrow" type="button" aria-label="Previous photos" onclick="document.querySelector('.gallery').scrollBy({left:-360,behavior:'smooth'})">‹</button>
+        <div class="gallery">
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186601.jpg" alt="Allen ATR Painting work photo 1 of 8" loading="lazy"><figcaption><b>Work photo 1 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186602.jpg" alt="Allen ATR Painting work photo 2 of 8" loading="lazy"><figcaption><b>Work photo 2 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186603.jpg" alt="Allen ATR Painting work photo 3 of 8" loading="lazy"><figcaption><b>Work photo 3 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186604.jpg" alt="Allen ATR Painting work photo 4 of 8" loading="lazy"><figcaption><b>Work photo 4 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186605.jpg" alt="Allen ATR Painting work photo 5 of 8" loading="lazy"><figcaption><b>Work photo 5 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/1345001_1350000/1348252/original_images/2186606.jpg" alt="Allen ATR Painting work photo 6 of 8" loading="lazy"><figcaption><b>Work photo 6 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2455001_2460000/2456197/original_images/3110813.jpg" alt="Allen ATR Painting work photo 7 of 8" loading="lazy"><figcaption><b>Work photo 7 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2455001_2460000/2456197/original_images/3119394.jpg" alt="Allen ATR Painting work photo 8 of 8" loading="lazy"><figcaption><b>Work photo 8 of 8</b><span>From Allen ATR Painting on hipages</span></figcaption></figure>
+        </div>
+        <button class="gallery-arrow" type="button" aria-label="Next photos" onclick="document.querySelector('.gallery').scrollBy({left:360,behavior:'smooth'})">›</button>
       </div>
+      <p class="gallery-hint">Use the arrows to see all 8 work photos.</p>
     </div>
   </section>
 
