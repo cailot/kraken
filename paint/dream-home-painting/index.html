@@ -942,8 +942,8 @@ body{background:var(--paper)}
 function set(v){bf.style.clipPath='inset(0 '+(100-v)+'% 0 0)';ln.style.left=v+'%';}
 rg.addEventListener('input',function(){set(+rg.value);});
 document.querySelectorAll('.gallery .job').forEach(function(f){f.addEventListener('click',function(){var img=f.querySelector('img');if(!img)return;
-if(f.dataset.ba){bf.style.backgroundImage='url('+img.src+')';af.style.backgroundImage='url('+img.src+')';if(f.dataset.ba==='side'){bf.style.backgroundSize='200% 100%';af.style.backgroundSize='200% 100%';bf.style.backgroundPosition='left center';af.style.backgroundPosition='right center';}else{bf.style.backgroundSize='100% 200%';af.style.backgroundSize='100% 200%';bf.style.backgroundPosition='center top';af.style.backgroundPosition='center bottom';}rg.style.display='';}
-else{bf.style.backgroundImage='none';af.style.backgroundImage='url('+img.src+')';af.style.backgroundSize='cover';af.style.backgroundPosition='center';rg.style.display='none';set(0);}
+if(f.dataset.ba){bf.style.backgroundImage='url('+img.src+')';af.style.backgroundImage='url('+img.src+')';if(f.dataset.ba==='side'){bf.style.backgroundSize='200% 100%';af.style.backgroundSize='200% 100%';bf.style.backgroundPosition='left center';af.style.backgroundPosition='right center';}else{bf.style.backgroundSize='100% 200%';af.style.backgroundSize='100% 200%';bf.style.backgroundPosition='center top';af.style.backgroundPosition='center bottom';}rg.style.display='';document.querySelectorAll('.ba-tag').forEach(function(t){t.style.display='';});ln.style.display='';document.querySelector('.ba-cap').style.display='';}
+else{bf.style.backgroundImage='none';af.style.backgroundImage='url('+img.src+')';af.style.backgroundSize='cover';af.style.backgroundPosition='center';rg.style.display='none';document.querySelectorAll('.ba-tag').forEach(function(t){t.style.display='none';});ln.style.display='none';document.querySelector('.ba-cap').style.display='none';set(0);}
 rg.value=50;if(f.dataset.ba)set(50);ov.classList.add('open');});});
 function close(){ov.classList.remove('open');}
 document.getElementById('baClose').addEventListener('click',close);
