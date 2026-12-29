@@ -429,6 +429,11 @@ header.site .btn-call{border:0;box-shadow:none;transform:none;translate:none}
 .btn-ghost{background:rgba(255,255,255,.92)!important;color:#173a4d!important;border:2px solid #173a4d!important}
 .seg button{background:#fff!important;color:#173a4d!important;border:0!important;box-shadow:none!important;transform:none!important}
 .seg button[aria-pressed="true"]{background:var(--vivid-1)!important;color:#fff!important}
+figure.job[data-ba="1"]{position:relative}
+figure.job[data-ba="1"] img{opacity:0;transform:none!important}
+.ba-thumb{position:absolute;top:0;bottom:0;width:50%;background-repeat:no-repeat;background-size:200% 200%;pointer-events:none}
+.ba-thumb.before{left:0;background-position:50% 0;border-right:2px solid #fff}
+.ba-thumb.after{right:0;background-position:50% 100%}
 </style>
 </head>
 <body>
@@ -978,5 +983,6 @@ window.addEventListener('pointermove',function(e){if(drag)move(e);});
 window.addEventListener('pointerup',function(){drag=false;});
 })();
 </script>
+<script>document.querySelectorAll('figure.job[data-ba="1"]').forEach(function(f){var img=f.querySelector('img');if(!img)return;['before','after'].forEach(function(k){var d=document.createElement('div');d.className='ba-thumb '+k;d.style.backgroundImage='url("'+img.src+'")';f.insertBefore(d,f.firstChild)});});</script>
 </body>
 </html>
