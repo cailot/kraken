@@ -1225,3 +1225,11 @@ section.dyn-inview h2::after { transform: translateX(-50%) scaleX(1); }
 .contact-hero { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .contact-hero h1 { max-width: none; margin-inline: 0; }
 .contact-body { padding-top: clamp(3rem, 6vw, 5rem); }
+
+/* Hero spacing fix 2026-12-29: keep copy near header at any resolution */
+.home-hero{padding-block:clamp(1.5rem,3vw,2.75rem)!important}
+.home-hero-inner{align-items:start!important}
+@media (max-width:1150px){
+  .home-hero-inner{grid-template-columns:minmax(0,1fr)!important;gap:1.75rem!important}
+  .hero-devices{width:min(100%,34rem)!important;margin-inline:auto}
+}
