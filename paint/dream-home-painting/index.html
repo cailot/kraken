@@ -402,8 +402,6 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
 <style id="ns-theme">
 :root{--ink:#2d1a2e;--paper:#fff7f2;--vivid-1:#ff4d7e;--vivid-2:#ffb03a;--vivid-3:#38b6ff;--vivid-4:#7c4dff;--vivid-5:#ff7a59;--vivid-6:#ffd23f}
 body{background:var(--paper)}
-header.site{background:rgba(255,247,242,.96)!important;color:#2d1a2e}
-header.site nav a{color:#2d1a2e}
 .hero{background:linear-gradient(135deg,#ff4d7e 0%,#ff7a59 52%,#ffb03a 100%)!important}
 .hero h1 em{background:linear-gradient(90deg,#fff3b0,#ffd23f,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-primary{background:linear-gradient(90deg,#38b6ff,#7c4dff)!important;color:#fff!important}
@@ -412,6 +410,17 @@ header.site nav a{color:#2d1a2e}
 .gallery .job figcaption{background:linear-gradient(90deg,#ff4d7e,#ff7a59)}
 .review .stars{color:#ffb03a}
 .estimator{background:linear-gradient(135deg,#7c4dff,#ff4d7e)!important}
+</style>
+<style id="dark-readable">
+@media (prefers-color-scheme:dark){
+header.site{background:rgba(13,22,28,.94)!important;color:#f5f7fa!important}
+header.site nav a,header.site .brand,header.site .brand small{color:#f5f7fa!important}
+body{color:#eef4f2}
+h1,h2,h3{color:#f5f7fa}
+.hero h1,.hero h2,.hero h3{color:#fff}
+.lead,.svc-row p,.review p,footer{color:#c7d3d8}
+.svc-row h3,.review footer b{color:#f5f7fa}
+}
 </style>
 </head>
 <body>
