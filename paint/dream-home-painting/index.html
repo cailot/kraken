@@ -492,18 +492,18 @@ body{background:var(--paper)}
       <div class="gallery-wrap">
         <button class="gallery-arrow" type="button" aria-label="Previous photos" onclick="document.querySelector('.gallery').scrollBy({left:-360,behavior:'smooth'})">‹</button>
         <div class="gallery">
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511200.jpg" alt="Dream Home Painting work photo 1 of 8" loading="lazy"><figcaption><b>Work photo 1 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511201.jpg" alt="Dream Home Painting work photo 2 of 8" loading="lazy"><figcaption><b>Work photo 2 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511202.jpg" alt="Dream Home Painting work photo 3 of 8" loading="lazy"><figcaption><b>Work photo 3 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511203.jpg" alt="Dream Home Painting work photo 4 of 8" loading="lazy"><figcaption><b>Work photo 4 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511204.jpg" alt="Dream Home Painting work photo 5 of 8" loading="lazy"><figcaption><b>Work photo 5 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511205.jpg" alt="Dream Home Painting work photo 6 of 8" loading="lazy"><figcaption><b>Work photo 6 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
-        <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511206.jpg" alt="Dream Home Painting work photo 7 of 8" loading="lazy"><figcaption><b>Work photo 7 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511200.jpg" alt="Dream Home Painting work photo 1 of 8" loading="lazy"><figcaption><b>Work photo 1 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511201.jpg" alt="Dream Home Painting work photo 2 of 8" loading="lazy"><figcaption><b>Work photo 2 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511202.jpg" alt="Dream Home Painting work photo 3 of 8" loading="lazy"><figcaption><b>Work photo 3 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511203.jpg" alt="Dream Home Painting work photo 4 of 8" loading="lazy"><figcaption><b>Work photo 4 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511204.jpg" alt="Dream Home Painting work photo 5 of 8" loading="lazy"><figcaption><b>Work photo 5 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511205.jpg" alt="Dream Home Painting work photo 6 of 8" loading="lazy"><figcaption><b>Work photo 6 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
+        <figure class="job" data-ba="1" title="Click for before / after"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/2511206.jpg" alt="Dream Home Painting work photo 7 of 8" loading="lazy"><figcaption><b>Work photo 7 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
         <figure class="job"><img src="https://mediacache.homeimprovementpages.com.au/creative/galleries/2275001_2280000/2275322/original_images/3289685.jpg" alt="Dream Home Painting work photo 8 of 8" loading="lazy"><figcaption><b>Work photo 8 of 18</b><span>From Dream Home Painting on hipages</span></figcaption></figure>
         </div>
         <button class="gallery-arrow" type="button" aria-label="Next photos" onclick="document.querySelector('.gallery').scrollBy({left:360,behavior:'smooth'})">›</button>
       </div>
-      <p class="gallery-hint">Use the arrows to see more of their 18 work photos.</p>
+      <p class="gallery-hint">Click a photo to see the before / after transformation. Use the arrows for more of their 18 work photos.</p>
     </div>
   </section>
 
@@ -909,6 +909,51 @@ body{background:var(--paper)}
       amount.classList.add('dyn-pop');
     }).observe(amount, { childList: true, characterData: true, subtree: true });
   }
+})();
+</script>
+<style>
+.ba-overlay{position:fixed;inset:0;background:rgba(20,8,16,.92);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+.ba-overlay.open{display:flex}
+.ba-box{width:min(920px,96vw)}
+.ba-stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ba-layer{position:absolute;inset:0;background-size:100% 200%;background-repeat:no-repeat}
+.ba-after{background-position:center bottom}
+.ba-before{background-position:center top;clip-path:inset(0 50% 0 0)}
+.ba-tag{position:absolute;top:14px;padding:6px 14px;border-radius:999px;font-weight:800;letter-spacing:.12em;font-size:13px;color:#fff;z-index:3}
+.ba-tag.b{left:14px;background:rgba(0,0,0,.65)}
+.ba-tag.a{right:14px;background:linear-gradient(90deg,#ff4d7e,#ff7a59)}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-2px);z-index:2;box-shadow:0 0 18px rgba(0,0,0,.6)}
+.ba-range{width:100%;margin-top:18px;accent-color:#ff4d7e;height:28px;cursor:pointer}
+.ba-cap{color:#fff;text-align:center;margin-top:6px;font-weight:700}
+.ba-close{position:absolute;top:18px;right:22px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer;z-index:4}
+.gallery .job{cursor:pointer}
+</style>
+<div class="ba-overlay" id="baOverlay" role="dialog" aria-label="Before and after viewer">
+<button class="ba-close" id="baClose" aria-label="Close">✕</button>
+<div class="ba-box"><div class="ba-stage" id="baStage">
+<div class="ba-layer ba-after" id="baAfter"></div>
+<div class="ba-layer ba-before" id="baBefore"></div>
+<span class="ba-tag b">BEFORE</span><span class="ba-tag a">AFTER</span>
+<div class="ba-line" id="baLine"></div></div>
+<input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+<p class="ba-cap">Drag the slider — before on the left, after on the right.</p></div></div>
+<script>
+(function(){var ov=document.getElementById('baOverlay'),bf=document.getElementById('baBefore'),af=document.getElementById('baAfter'),ln=document.getElementById('baLine'),rg=document.getElementById('baRange');
+function set(v){bf.style.clipPath='inset(0 '+(100-v)+'% 0 0)';ln.style.left=v+'%';}
+rg.addEventListener('input',function(){set(+rg.value);});
+document.querySelectorAll('.gallery .job').forEach(function(f){f.addEventListener('click',function(){var img=f.querySelector('img');if(!img)return;
+if(f.dataset.ba){bf.style.backgroundImage='url('+img.src+')';af.style.backgroundImage='url('+img.src+')';bf.style.backgroundSize='100% 200%';af.style.backgroundSize='100% 200%';bf.style.backgroundPosition='center top';af.style.backgroundPosition='center bottom';rg.style.display='';}
+else{bf.style.backgroundImage='none';af.style.backgroundImage='url('+img.src+')';af.style.backgroundSize='cover';af.style.backgroundPosition='center';rg.style.display='none';set(0);}
+rg.value=50;if(f.dataset.ba)set(50);ov.classList.add('open');});});
+function close(){ov.classList.remove('open');}
+document.getElementById('baClose').addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var stage=document.getElementById('baStage'),drag=false;
+function move(e){var r=stage.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX);var v=Math.max(0,Math.min(100,(x-r.left)/r.width*100));rg.value=v;set(v);}
+stage.addEventListener('pointerdown',function(e){drag=true;move(e);});
+window.addEventListener('pointermove',function(e){if(drag)move(e);});
+window.addEventListener('pointerup',function(){drag=false;});
 })();
 </script>
 </body>
