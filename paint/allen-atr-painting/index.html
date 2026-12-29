@@ -396,6 +396,8 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
 .gallery .job{flex:0 0 min(340px,82vw);scroll-snap-align:start}
 .gallery-arrow{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--vivid-1),var(--vivid-6));color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .gallery-hint{text-align:center;color:var(--muted);margin:4px 0 0}
+.review-grid{display:flex!important;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;flex:1}
+.review-grid .review{flex:0 0 min(360px,82vw);scroll-snap-align:start}
 </style>
 </head>
 <body>
@@ -530,7 +532,9 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
     <div class="wrap">
       <p class="eyebrow">Google &amp; hipages reviews</p>
       <h2>Neighbours who’d hire us again</h2>
-      <div class="review-grid">
+      <div class="gallery-wrap">
+        <button class="gallery-arrow" type="button" aria-label="Previous reviews" onclick="document.querySelector('.review-grid').scrollBy({left:-380,behavior:'smooth'})">‹</button>
+        <div class="review-grid">
         <article class="review">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <p>“We highly recommend Allen ATR Painting. He did a fantastic job painting our place with everything now looking fresh, clean and professionally finished.”</p>
@@ -562,7 +566,10 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--vivid-
           <footer><b>Jin</b> · Balwyn<span class="src">Source: hipages · 11 Dec 2025 · <a href="https://hipages.com.au/connect/allenatrpainting#hipages-recommendations" target="_blank" rel="noopener">Read original review ↗</a></span></footer>
         </article>
 
+        </div>
+        <button class="gallery-arrow" type="button" aria-label="Next reviews" onclick="document.querySelector('.review-grid').scrollBy({left:380,behavior:'smooth'})">›</button>
       </div>
+      <p class="gallery-hint">Use the arrows to see more reviews.</p>
       <p class="reviews-note">Real reviews from Google and hipages, each labelled with its source. New reviews are checked and added every week.</p>
     </div>
   </section>
