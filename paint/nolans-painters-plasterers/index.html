@@ -918,7 +918,7 @@ header.site .btn-call{border:0;box-shadow:none;transform:none;translate:none}
   if (!fine || reduce) return;
 
   /* gentle 3D tilt: hero photo + gallery (no skew) */
-  document.querySelectorAll('.hero-photo, figure.job').forEach(function (card) {
+  document.querySelectorAll('.hero-photo, figure.job:not([data-ba])').forEach(function (card) {
     var inner = card.querySelector('img');
     if (!inner) return;
     card.addEventListener('pointermove', function (e) {
