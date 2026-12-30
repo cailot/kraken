@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Fresh Coat Painting — Melbourne Painters (Demo)</title>
+<meta name="description" content="Demo website for a Melbourne house painter: interior and exterior painting, free quotes, recent work and reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<div class="demo" id="demoBar">
+  <div class="wrap">
+    <span>🎨 <b>데모 사이트</b> — $290 셋업 + 월 $29 패키지 예시입니다. 업체명·사진·리뷰·전화번호는 샘플이며, 실제 고객 정보로 교체됩니다.</span>
+    <button type="button" id="hideDemo">데모 바 숨기고 미리보기</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Fresh Coat Painting home">
+      <span class="swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Fresh Coat<small>PAINTING · MELBOURNE</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Recent work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+61400000000">📞 0400 000 000</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--accent)">Interior &amp; exterior painters</p>
+        <h1>A fresh coat,<br><em>done properly.</em></h1>
+        <p class="sub">Hi, I’m Dave — a local Melbourne painter with 12 years on the tools. Neat prep, premium paints, and a finish that lasts. Free quotes, no pushy sales talk.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-accent" href="#quote">Get my free quote</a>
+          <a class="btn btn-ghost" href="#work">See recent work</a>
+        </div>
+        <ul class="trust">
+          <li>Fully insured</li>
+          <li>5-year workmanship warranty</li>
+          <li>Free colour advice</li>
+          <li>Clean &amp; tidy, guaranteed</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/img-01.webp" alt="Painter rolling fresh paint onto an interior wall" width="1920" height="1080">
+        <div class="rating-card">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p><b>4.9 from 87 Google reviews</b><br>“Turned up on time, left the place spotless.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">What we paint</p>
+      <h2>Services &amp; guide prices</h2>
+      <p class="lead">Honest guide prices up front — your exact quote is free and fixed before we start. No surprises at the end.</p>
+      <div class="svc">
+        <a class="svc-row" href="#quote"><span class="svc-num">01</span><span><h3>Interior painting</h3><p>Walls, ceilings, trims and doors. Furniture covered, floors protected, patching included.</p></span><span class="svc-price">from $450<small>per room</small></span></a>
+        <a class="svc-row" href="#quote"><span class="svc-num">02</span><span><h3>Exterior painting</h3><p>Weatherboard, render and brick. Full wash-down, scraping and priming before a drop goes on.</p></span><span class="svc-price">from $3,900<small>single storey</small></span></a>
+        <a class="svc-row" href="#quote"><span class="svc-num">03</span><span><h3>Rental &amp; pre-sale refresh</h3><p>Fast turnaround between tenants or before listing. One colour throughout, done in days.</p></span><span class="svc-price">from $1,800<small>2-bed unit</small></span></a>
+        <a class="svc-row" href="#quote"><span class="svc-num">04</span><span><h3>Plaster patching &amp; repairs</h3><p>Holes, cracks and water stains repaired and blended so you’d never know they were there.</p></span><span class="svc-price">from $180<small>per visit</small></span></a>
+        <a class="svc-row" href="#quote"><span class="svc-num">05</span><span><h3>Decks, fences &amp; pergolas</h3><p>Staining and oiling that brings tired timber back to life and protects it from the weather.</p></span><span class="svc-price">from $650<small>average deck</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <p class="eyebrow">Recent work</p>
+      <h2>Fresh off the roller</h2>
+      <div class="gallery">
+        <figure class="job">
+          <img src="assets/img-02.webp" alt="Freshly painted white weatherboard house in late afternoon sun" loading="lazy" width="1024" height="768">
+          <figcaption><b>Weatherboard repaint</b><span>Northcote · Dulux Natural White</span></figcaption>
+        </figure>
+        <figure class="job">
+          <img src="assets/img-03.jpg" alt="Painter rolling a soft blue feature wall in a bright room" loading="lazy" width="1400" height="788">
+          <figcaption><b>Bedroom feature wall</b><span>Brunswick · Haymes Soft Sky</span></figcaption>
+        </figure>
+        <figure class="job">
+          <img src="assets/img-04.jpg" alt="Close-up of a brush cutting in neatly along skirting boards" loading="lazy" width="800" height="533">
+          <figcaption><b>Trims &amp; skirting detail</b><span>Fitzroy · semi-gloss enamel</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS + ESTIMATOR -->
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Easy from quote to clean-up</h2>
+        <ol class="steps">
+          <li><span class="step-n">1</span><span><b>Free quote within 48 hours</b><span>Call or send the form below. I’ll pop by, measure up and email a fixed price.</span></span></li>
+          <li><span class="step-n">2</span><span><b>Colour help if you want it</b><span>Not sure on colours? I’ll bring sample pots and honest advice — no extra charge.</span></span></li>
+          <li><span class="step-n">3</span><span><b>Prep done properly</b><span>Filling, sanding, priming and masking. Good prep is why our finishes last.</span></span></li>
+          <li><span class="step-n">4</span><span><b>Paint, clean, walk-through</b><span>Premium Dulux and Haymes paints, then we clean up and check every wall with you.</span></span></li>
+        </ol>
+      </div>
+
+      <div class="estimator" aria-label="Rough price estimator">
+        <h3>60-second price guide</h3>
+        <p>Pick your job and get a rough range instantly. Your fixed quote is always free.</p>
+        <div class="seg" role="group" aria-label="Job type">
+          <button type="button" data-kind="interior" aria-pressed="true">Interior</button>
+          <button type="button" data-kind="exterior" aria-pressed="false">Exterior</button>
+          <button type="button" data-kind="rental" aria-pressed="false">Rental refresh</button>
+        </div>
+        <label for="sizeRange"><span id="sizeLabel">Rooms to paint</span>: <span class="range-val" id="sizeVal">3</span></label>
+        <input type="range" id="sizeRange" min="1" max="8" step="1" value="3">
+        <div class="estimate-out" aria-live="polite">
+          <div class="amount" id="estimateAmount">$1,350 – $2,100</div>
+          <small id="estimateNote">Includes paint, patching and two coats. Guide only — condition and access can move the price.</small>
+        </div>
+        <a class="btn btn-accent" href="#quote">Lock in my free fixed quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Google &amp; hipages reviews</p>
+      <h2>Neighbours who’d hire us again</h2>
+      <div class="review-grid">
+        <article class="review">
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <p>“Dave repainted our whole weatherboard and it looks brand new. Quote was fair, he started when he said he would, and the clean-up was immaculate.”</p>
+          <footer><b>Sarah M.</b> · Northcote<span class="src">Google · 2 weeks ago · <a href="#" aria-label="Read the original Google review (sample link)">Read original review ↗</a></span></footer>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <p>“Our rental was refreshed between tenants in three days. Photos looked great and it leased the first weekend. Exactly what we needed.”</p>
+          <footer><b>Tom &amp; Priya</b> · Preston<span class="src">hipages · 1 month ago · <a href="#" aria-label="Read the original hipages review (sample link)">Read original review ↗</a></span></footer>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <p>“Straight lines, no drips, and he helped us pick colours we actually love living with. Already booked him for the exterior next spring.”</p>
+          <footer><b>Jenny K.</b> · Brunswick<span class="src">Google · 2 months ago · <a href="#" aria-label="Read the original Google review (sample link)">Read original review ↗</a></span></footer>
+        </article>
+      </div>
+      <p class="reviews-note">Sample layout — on a real site, each review shows its source, date and a link to the original on Google or hipages. New reviews are checked and added every week.</p>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas" style="padding-bottom:20px">
+    <div class="wrap">
+      <p class="eyebrow">Where we work</p>
+      <h2>Melbourne’s inner north &amp; east</h2>
+      <p class="lead">Based in Thornbury, painting within about 15 km. Just outside? Ask — we travel for bigger jobs.</p>
+      <ul class="areas">
+        <li>Thornbury</li><li>Northcote</li><li>Brunswick</li><li>Fitzroy</li><li>Preston</li>
+        <li>Reservoir</li><li>Coburg</li><li>Fairfield</li><li>Alphington</li><li>Ivanhoe</li>
+        <li>Heidelberg</li><li>Richmond</li><li>Collingwood</li><li>Carlton</li><li>Essendon</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Good questions</p>
+      <h2>Before you ask</h2>
+      <div style="margin-top:24px">
+        <details><summary>Do I need to move my furniture?</summary><p>No. We move and cover furniture in the middle of the room, protect floors with drop sheets, and put everything back when we’re done. Just clear small valuables and wall hangings.</p></details>
+        <details><summary>How long does a typical job take?</summary><p>A single room is usually one day. A three-bedroom interior takes 3–5 days, and a single-storey exterior about a week, weather permitting. Your quote includes a start and finish date.</p></details>
+        <details><summary>What paint do you use?</summary><p>Premium Dulux and Haymes lines as standard — low-VOC options for bedrooms and nurseries. Paint is included in every quote unless you’d rather supply your own.</p></details>
+        <details><summary>Is the quote really fixed?</summary><p>Yes. The price we email you is the price you pay, unless you add work along the way. No “extras” appearing on the final invoice.</p></details>
+        <details><summary>Do you guarantee your work?</summary><p>Every job carries a 5-year workmanship warranty. If our paint peels, flakes or blisters because of how we applied it, we come back and fix it free.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote" id="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--accent)">Free quote</p>
+        <h2>Tell us about your job</h2>
+        <p class="lead">Send a few details and Dave will call you back within one business day to arrange a time. Prefer to talk now?</p>
+        <div class="quote-contact">
+          <a href="tel:+61400000000">📞 0400 000 000<span>Mon–Sat, 7am–6pm</span></a>
+          <a href="sms:+61400000000">💬 Text us a photo<span>Fastest way to get a ballpark price</span></a>
+          <a href="mailto:hello@example.com.au">✉️ hello@example.com.au<span>We reply within one business day</span></a>
+        </div>
+      </div>
+      <form class="quote-form" id="quoteForm">
+        <div class="form-2">
+          <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Alex Smith"></label>
+          <label>Mobile<input name="phone" required type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
+        </div>
+        <div class="form-2">
+          <label>Suburb<input name="suburb" required placeholder="e.g. Northcote"></label>
+          <label>Job type
+            <select name="job">
+              <option>Interior painting</option>
+              <option>Exterior painting</option>
+              <option>Rental / pre-sale refresh</option>
+              <option>Plaster patching &amp; repairs</option>
+              <option>Deck, fence or pergola</option>
+              <option>Something else</option>
+            </select>
+          </label>
+        </div>
+        <label>Tell us a bit more<textarea name="details" placeholder="e.g. 3-bed weatherboard, walls and ceilings, hoping to start next month…"></textarea></label>
+        <button class="btn btn-accent" type="submit">Request my free quote</button>
+        <p class="form-note">No spam, no obligation. Your details go straight to Dave.</p>
+        <div class="form-result" id="formResult" hidden>
+          <p id="formResultText"></p>
+          <div class="row">
+            <a class="btn btn-navy" id="smsLink" href="#">Send as text message</a>
+            <button class="btn btn-ghost" type="button" id="copyBtn">Copy details</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span><b>Fresh Coat Painting</b> · Thornbury VIC · ABN 00 000 000 000 (sample)</span>
+    <span>Demo website — sample business, photos and reviews.</span>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-navy" href="tel:+61400000000">📞 Call Dave</a>
+  <a class="btn btn-accent" href="#quote">Free quote</a>
+</div>
+
+
+
+<script src="script.js"></script></body>
+</html>
