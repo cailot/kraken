@@ -452,7 +452,7 @@ header.site .btn-call{border:0;box-shadow:none;transform:none;translate:none}
 .gallery .job[data-ba="1"] img{object-position:center bottom;transform:scale(2.05);transform-origin:center bottom}
 .gallery .job[data-ba="1"]:hover img{transform:scale(2.15)}
 .gallery .job figcaption{background:transparent!important;text-shadow:0 1px 8px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.9)}
-</style></head>
+</style><style>.ba-overlay{overflow:hidden}.ba-box{max-height:92vh}.ba-stage{max-height:78vh;width:min(92vw,calc(78vh*4/3))!important;margin:auto}body.ba-open{overflow:hidden}</style></head>
 <body>
 
 <div class="demo" id="demoBar">
@@ -979,5 +979,5 @@ stage.addEventListener('pointerdown',function(e){drag=true;move(e);});
 window.addEventListener('pointermove',function(e){if(drag)move(e);});
 window.addEventListener('pointerup',function(){drag=false;});
 })();
-</script><script>document.querySelectorAll('figure.job[data-ba]').forEach(f=>{var img=f.querySelector('img');['before','after'].forEach(k=>{var d=document.createElement('div');d.className='ba-thumb '+k;d.style.backgroundImage='url("'+img.src+'")';f.insertBefore(d,f.firstChild)});});</script></body>
+</script><script>document.querySelectorAll('figure.job[data-ba]').forEach(f=>{var img=f.querySelector('img');['before','after'].forEach(k=>{var d=document.createElement('div');d.className='ba-thumb '+k;d.style.backgroundImage='url("'+img.src+'")';f.insertBefore(d,f.firstChild)});});</script><script>new MutationObserver(()=>{document.body.classList.toggle('ba-open',document.querySelector('.ba-overlay.open')!=null)}).observe(document.querySelector('.ba-overlay'),{attributes:true,attributeFilter:['class']});</script></body>
 </html>
